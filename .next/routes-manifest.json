@@ -68,6 +68,18 @@
       "namedRegex": "^/(?:/)?$"
     },
     {
+      "page": "/account-delete",
+      "regex": "^/account\\-delete(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/account\\-delete(?:/)?$"
+    },
+    {
+      "page": "/account-deletion",
+      "regex": "^/account\\-deletion(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/account\\-deletion(?:/)?$"
+    },
+    {
       "page": "/admin",
       "regex": "^/admin(?:/)?$",
       "routeKeys": {},
@@ -176,6 +188,12 @@
       "namedRegex": "^/data\\-rights(?:/)?$"
     },
     {
+      "page": "/faq",
+      "regex": "^/faq(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/faq(?:/)?$"
+    },
+    {
       "page": "/for-buyers",
       "regex": "^/for\\-buyers(?:/)?$",
       "routeKeys": {},
@@ -252,6 +270,12 @@
       "regex": "^/success(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/success(?:/)?$"
+    },
+    {
+      "page": "/terms",
+      "regex": "^/terms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/terms(?:/)?$"
     }
   ],
   "dataRoutes": [],
