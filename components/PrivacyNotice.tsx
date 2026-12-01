@@ -12,6 +12,7 @@ export default function PrivacyNotice() {
 
   const accept = () => {
     window.localStorage.setItem(privacyNoticeKey, 'true');
+    window.dispatchEvent(new Event('sovrn-privacy-notice-dismissed'));
     setOpen(false);
   };
 

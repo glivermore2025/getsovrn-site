@@ -184,13 +184,13 @@ export default function BuyerPurchasedDataPage() {
   const hasPurchases = datasetPurchases.length > 0 || listingPurchases.length > 0;
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-8">
+    <div className="min-h-screen min-w-0 bg-gray-950 p-4 text-white sm:p-8">
       <Head>
         <title>Purchased Data - Sovrn</title>
       </Head>
 
       <div className="max-w-5xl mx-auto space-y-6">
-        <header className="rounded-3xl border border-gray-800 bg-gray-900 p-8 shadow-sm">
+        <header className="rounded-2xl border border-gray-800 bg-gray-900 p-5 shadow-sm sm:rounded-3xl sm:p-8">
           <h1 className="text-3xl font-bold">Purchased Data</h1>
           <p className="mt-2 text-gray-400">
             Review purchased data products, query receipts, and downloadable legacy files.
@@ -238,14 +238,14 @@ export default function BuyerPurchasedDataPage() {
                     const rowError = safeRowsError[purchase.id];
 
                     return (
-                      <li key={purchase.id} className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
+                      <li key={purchase.id} className="min-w-0 rounded-2xl border border-gray-800 bg-gray-900 p-5">
                         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                          <div>
+                          <div className="min-w-0">
                             <h3 className="text-lg font-semibold">{purchase.datasets?.name || 'Dataset purchase'}</h3>
                             {purchase.datasets?.description ? (
                               <p className="mt-2 text-sm text-gray-400">{purchase.datasets.description}</p>
                             ) : null}
-                            <p className="mt-3 text-xs text-gray-500">
+                            <p className="mt-3 break-all text-xs text-gray-500">
                               Session {purchase.stripe_session_id || 'pending'} - purchased{' '}
                               {new Date(purchase.created_at).toLocaleDateString()}
                             </p>

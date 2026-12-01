@@ -19,7 +19,7 @@ const howItWorks = [
   'Value is estimated when contributions support buyer datasets',
 ];
 
-const sellerControls = [
+const contributorControls = [
   { title: 'Data categories', description: 'Control which data categories you share and keep private.' },
   { title: 'Buyer access', description: 'Buyers request access before any dataset export is shared.' },
   { title: 'Marketplace participation', description: 'Opt in only when you are ready to make contributions available.' },
@@ -61,15 +61,18 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            <div className="space-y-4">
+              <p className="text-sm font-medium text-gray-300">Choose your path</p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="/for-consumers" className="inline-flex items-center justify-center rounded-full bg-green-600 px-7 py-3 text-sm font-semibold text-white hover:bg-green-700 transition">
-                Start Sharing Controls
+                Become a contributor
               </Link>
-              <Link href="/buyer/marketplace" className="inline-flex items-center justify-center rounded-full bg-blue-600 px-7 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition">
-                Explore Buyer Marketplace
+              <Link href="/buyer/marketplace" className="inline-flex items-center justify-center rounded-full border border-blue-500 px-7 py-3 text-sm font-semibold text-blue-200 hover:border-blue-300 hover:text-white transition">
+                Browse data products
               </Link>
-              <Link href="/privacy" className="inline-flex items-center justify-center rounded-full border border-gray-700 bg-transparent px-7 py-3 text-sm font-semibold text-white hover:border-blue-400 hover:text-blue-300 transition">
-                See how privacy works
+              </div>
+              <Link href="/privacy" className="inline-flex text-sm font-medium text-blue-300 underline hover:text-blue-200">
+                How Sovrn protects your privacy
               </Link>
             </div>
 
@@ -134,7 +137,7 @@ export default function Home() {
             </p>
           </div>
           <div className="grid gap-4 lg:grid-cols-3">
-            {sellerControls.map((item) => (
+              {contributorControls.map((item) => (
               <div key={item.title} className="rounded-3xl border border-gray-800 bg-gray-950 p-6">
                 <p className="text-sm uppercase tracking-[0.28em] text-blue-400 mb-3">{item.title}</p>
                 <p className="text-gray-300 leading-7">{item.description}</p>

@@ -12,6 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [buyerMenuOpen, setBuyerMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const showMobileCta = ['/', '/for-consumers', '/for-buyers', '/privacy', '/terms', '/faq'].includes(router.pathname);
 
@@ -71,17 +72,50 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="hidden md:flex flex-1 items-center justify-end space-x-6">
           <nav className="flex items-center space-x-8 text-base font-medium">
             <Link href="/#how-it-works" className="hover:text-blue-400">How It Works</Link>
-            <Link href="/for-consumers" className="hover:text-blue-400">For Sellers</Link>
+            <Link href="/for-consumers" className="hover:text-blue-400">For Contributors</Link>
             <Link href="/for-buyers" className="hover:text-blue-400">For Buyers</Link>
-            <div className="group relative">
-              <Link href="/buyer" className="inline-flex items-center gap-1 hover:text-blue-400" aria-haspopup="true">
-                Buyer Portal <span aria-hidden="true">⌄</span>
+            <div
+              className="relative flex items-center"
+              onMouseEnter={() => setBuyerMenuOpen(true)}
+              onMouseLeave={() => setBuyerMenuOpen(false)}
+              onFocus={() => setBuyerMenuOpen(true)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                  setBuyerMenuOpen(false);
+                }
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  setBuyerMenuOpen(false);
+                  event.currentTarget.querySelector<HTMLButtonElement>('button')?.focus();
+                }
+              }}
+            >
+              <Link href="/buyer" className="hover:text-blue-400">
+                Buyer Portal
               </Link>
-              <div className="invisible absolute left-0 top-full z-40 mt-3 w-64 rounded-lg border border-gray-700 bg-gray-950 p-2 opacity-0 shadow-2xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <Link href="/buyer/marketplace?mode=packages" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Packaged datasets</Link>
-                <Link href="/buyer/marketplace?mode=builder" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Build a data slice</Link>
-                <Link href="/buyer/dashboard" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Buyer Dashboard</Link>
-                <Link href="/buyer/purchased-data" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Purchased Data</Link>
+              <button
+                type="button"
+                aria-label="Toggle Buyer Portal menu"
+                aria-haspopup="menu"
+                aria-expanded={buyerMenuOpen}
+                aria-controls="buyer-portal-menu"
+                onClick={() => setBuyerMenuOpen((open) => !open)}
+                className="ml-1 inline-flex rounded p-1 text-gray-300 hover:bg-gray-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+              >
+                <span aria-hidden="true">⌄</span>
+              </button>
+              <div
+                id="buyer-portal-menu"
+                role="menu"
+                className={`absolute left-0 top-full z-40 w-64 pt-2 transition ${buyerMenuOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
+              >
+                <div className="rounded-lg border border-gray-700 bg-gray-950 p-2 shadow-2xl">
+                  <Link role="menuitem" href="/buyer/marketplace?mode=packages" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Packaged datasets</Link>
+                  <Link role="menuitem" href="/buyer/marketplace?mode=builder" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Build a data slice</Link>
+                  <Link role="menuitem" href="/buyer/dashboard" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Buyer Dashboard</Link>
+                  <Link role="menuitem" href="/buyer/purchased-data" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Purchased Data</Link>
+                </div>
               </div>
             </div>
             <Link href="/market" className="hover:text-blue-400">Market Insights</Link>
@@ -125,7 +159,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               How It Works
             </Link>
             <Link href="/for-consumers" className="block text-base font-medium hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
-              For Sellers
+              For Contributors
             </Link>
             <Link href="/for-buyers" className="block text-base font-medium hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
               For Buyers

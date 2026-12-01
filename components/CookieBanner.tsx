@@ -2,12 +2,20 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const cookieConsentKey = 'sovrn-cookie-consent';
+const privacyNoticeKey = 'sovrn-privacy-notice-accepted';
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setVisible(window.localStorage.getItem(cookieConsentKey) === null);
+    const updateVisibility = () => {
+      const privacyNoticeAccepted = window.localStorage.getItem(privacyNoticeKey) === 'true';
+      setVisible(privacyNoticeAccepted && window.localStorage.getItem(cookieConsentKey) === null);
+    };
+
+    updateVisibility();
+    window.addEventListener('sovrn-privacy-notice-dismissed', updateVisibility);
+    return () => window.removeEventListener('sovrn-privacy-notice-dismissed', updateVisibility);
   }, []);
 
   const accept = () => {
