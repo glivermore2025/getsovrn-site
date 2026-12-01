@@ -26,7 +26,7 @@ export default function PrivacyNotice() {
           Review how Sovrn handles contributor controls, privacy-safe aggregation, and account deletion before you continue.
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
-          <Link href="/privacy" className="inline-flex items-center justify-center rounded-full border border-gray-700 px-4 py-2.5 text-sm font-semibold text-white hover:border-blue-400 hover:text-blue-200">
+          <Link href="/privacy" onClick={accept} className="inline-flex items-center justify-center rounded-full border border-gray-700 px-4 py-2.5 text-sm font-semibold text-white hover:border-blue-400 hover:text-blue-200">
             Review privacy policy
           </Link>
           <button type="button" onClick={accept} className="rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
