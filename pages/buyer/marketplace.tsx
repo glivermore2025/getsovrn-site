@@ -1,8 +1,10 @@
 import Head from 'next/head';
 import { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/router';
 import { DataProduct } from '../../lib/types';
 import DataProductFilters from '../../components/buyer/DataProductFilters';
 import DataProductCard from '../../components/buyer/DataProductCard';
+import ConnectivityPurchaseBuilder from '../../components/buyer/ConnectivityPurchaseBuilder';
 import EmptyState from '../../components/EmptyState';
 
 type MarketplaceProduct = DataProduct & {
@@ -16,6 +18,7 @@ type MarketplaceResponse = {
 };
 
 export default function BuyerMarketplacePage() {
+  const router = useRouter();
   const [products, setProducts] = useState<MarketplaceProduct[]>([]);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
@@ -32,6 +35,11 @@ export default function BuyerMarketplacePage() {
   const [loadingProducts, setLoadingProducts] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [generatedAt, setGeneratedAt] = useState<string | null>(null);
+  const mode = router.query.mode === 'builder' ? 'builder' : 'packages';
+
+  const setMode = (nextMode: 'packages' | 'builder') => {
+    router.push({ pathname: '/buyer/marketplace', query: nextMode === 'builder' ? { mode: 'builder' } : {} }, undefined, { shallow: true });
+  };
 
   const filtered = useMemo(() => {
     const minPriceNumber = Number(minPrice);
@@ -154,7 +162,7 @@ export default function BuyerMarketplacePage() {
             <div>
               <h1 className="text-4xl font-bold">Buyer Marketplace</h1>
               <p className="mt-3 text-gray-400 max-w-3xl text-lg">
-                Browse live, consent-backed data products with buyer-safe aggregation, current availability, and purchase-ready pricing.
+                Discover pre-packaged data products or build a precise, buyer-safe connectivity slice from one marketplace.
               </p>
               {generatedAt ? (
                 <p className="mt-3 text-xs text-gray-500">Inventory refreshed {new Date(generatedAt).toLocaleString()}</p>
@@ -183,49 +191,62 @@ export default function BuyerMarketplacePage() {
           </div>
         ) : null}
 
-        <section className="grid gap-8 xl:grid-cols-[320px_1fr]">
-          <aside className="space-y-6 rounded-3xl border border-gray-800 bg-gray-900 p-6">
+        <section className="rounded-lg border border-gray-800 bg-gray-900 p-5 sm:p-7">
+          <div className="flex flex-col gap-4 border-b border-gray-800 pb-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm uppercase tracking-[0.3em] text-gray-500">Filters</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">Data marketplace</p>
+              <h2 className="mt-2 text-2xl font-semibold">Choose how you want to source data</h2>
             </div>
-            <DataProductFilters
-              search={search}
-              category={category}
-              geography={geography}
-              useCase={useCase}
-              refreshFrequency={refreshFrequency}
-              aggregationLevel={aggregationLevel}
-              privacyLevel={privacyLevel}
-              pricingModel={pricingModel}
-              minPrice={minPrice}
-              maxPrice={maxPrice}
-              minQuality={minQuality}
-              categories={categories}
-              geographies={geographies}
-              useCases={useCases}
-              refreshFrequencies={refreshFrequencies}
-              aggregationLevels={aggregationLevels}
-              privacyLevels={privacyLevels}
-              pricingModels={pricingModels}
-              onChange={(field, value) => {
-                switch (field) {
-                  case 'search': setSearch(value); break;
-                  case 'category': setCategory(value); break;
-                  case 'geography': setGeography(value); break;
-                  case 'useCase': setUseCase(value); break;
-                  case 'refreshFrequency': setRefreshFrequency(value); break;
-                  case 'aggregationLevel': setAggregationLevel(value); break;
-                  case 'privacyLevel': setPrivacyLevel(value); break;
-                  case 'pricingModel': setPricingModel(value); break;
-                  case 'minPrice': setMinPrice(value); break;
-                  case 'maxPrice': setMaxPrice(value); break;
-                  case 'minQuality': setMinQuality(value); break;
-                }
-              }}
-            />
-          </aside>
+            <div className="inline-flex w-full rounded-lg border border-gray-700 bg-gray-950 p-1 sm:w-auto" role="tablist" aria-label="Marketplace mode">
+              <button type="button" role="tab" aria-selected={mode === 'packages'} onClick={() => setMode('packages')} className={`flex-1 rounded-md px-4 py-2.5 text-sm font-semibold sm:flex-none ${mode === 'packages' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-white'}`}>Packaged datasets</button>
+              <button type="button" role="tab" aria-selected={mode === 'builder'} onClick={() => setMode('builder')} className={`flex-1 rounded-md px-4 py-2.5 text-sm font-semibold sm:flex-none ${mode === 'builder' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-white'}`}>Build a data slice</button>
+            </div>
+          </div>
 
-          <div className="space-y-6">
+          {mode === 'builder' ? <div className="mt-6"><ConnectivityPurchaseBuilder /></div> : (
+          <div className="mt-6 space-y-6">
+            <div className="rounded-lg border border-gray-800 bg-gray-950 p-5">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <div><h3 className="text-lg font-semibold">Filter packaged datasets</h3><p className="mt-1 text-sm text-gray-400">Narrow the marketplace without losing sight of the available products.</p></div>
+                <button type="button" onClick={fetchProducts} disabled={loadingProducts} className="shrink-0 rounded-lg border border-gray-700 px-3 py-2 text-sm font-semibold text-gray-200 hover:border-blue-400 disabled:opacity-60">Refresh</button>
+              </div>
+              <DataProductFilters
+                search={search}
+                category={category}
+                geography={geography}
+                useCase={useCase}
+                refreshFrequency={refreshFrequency}
+                aggregationLevel={aggregationLevel}
+                privacyLevel={privacyLevel}
+                pricingModel={pricingModel}
+                minPrice={minPrice}
+                maxPrice={maxPrice}
+                minQuality={minQuality}
+                categories={categories}
+                geographies={geographies}
+                useCases={useCases}
+                refreshFrequencies={refreshFrequencies}
+                aggregationLevels={aggregationLevels}
+                privacyLevels={privacyLevels}
+                pricingModels={pricingModels}
+                onChange={(field, value) => {
+                  switch (field) {
+                    case 'search': setSearch(value); break;
+                    case 'category': setCategory(value); break;
+                    case 'geography': setGeography(value); break;
+                    case 'useCase': setUseCase(value); break;
+                    case 'refreshFrequency': setRefreshFrequency(value); break;
+                    case 'aggregationLevel': setAggregationLevel(value); break;
+                    case 'privacyLevel': setPrivacyLevel(value); break;
+                    case 'pricingModel': setPricingModel(value); break;
+                    case 'minPrice': setMinPrice(value); break;
+                    case 'maxPrice': setMaxPrice(value); break;
+                    case 'minQuality': setMinQuality(value); break;
+                  }
+                }}
+              />
+            </div>
+
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-gray-400">{`Showing ${sortedProducts.length} dataset${sortedProducts.length === 1 ? '' : 's'}`}</p>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -273,6 +294,7 @@ export default function BuyerMarketplacePage() {
               </div>
             )}
           </div>
+          )}
         </section>
       </div>
     </div>

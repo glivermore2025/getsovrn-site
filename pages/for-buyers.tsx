@@ -24,7 +24,7 @@ export default function ForBuyersPage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <Link href="/buyer/data-purchasing" className="inline-flex items-center justify-center rounded-full bg-green-600 px-8 py-3 text-sm font-semibold text-white hover:bg-green-700 transition">
+                <Link href="/buyer/marketplace?mode=builder" className="inline-flex items-center justify-center rounded-full bg-green-600 px-8 py-3 text-sm font-semibold text-white hover:bg-green-700 transition">
                   Preview Live Dataset
                 </Link>
                 <Link href="/buyer/marketplace" className="inline-flex items-center justify-center rounded-full bg-blue-600 px-8 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition">
@@ -48,7 +48,7 @@ export default function ForBuyersPage() {
                 <p><span className="font-semibold text-white">Aggregation:</span> ZIP-code daily</p>
                 <p><span className="font-semibold text-white">Privacy:</span> Aggregated only, no individual-level records.</p>
               </div>
-              <Link href="/buyer/data-purchasing" className="mt-6 inline-flex items-center justify-center rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition">
+              <Link href="/buyer/marketplace?mode=builder" className="mt-6 inline-flex items-center justify-center rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition">
                 Filter and price connectivity data
               </Link>
             </div>

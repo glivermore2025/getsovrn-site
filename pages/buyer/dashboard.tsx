@@ -87,7 +87,7 @@ export default function BuyerDashboardPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href="/buyer/data-purchasing" className="rounded-full bg-green-600 px-5 py-3 text-sm font-semibold text-white hover:bg-green-700">
+              <a href="/buyer/marketplace?mode=builder" className="rounded-full bg-green-600 px-5 py-3 text-sm font-semibold text-white hover:bg-green-700">
                 Purchase Live Data
               </a>
               <a href="/buyer/marketplace" className="rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">

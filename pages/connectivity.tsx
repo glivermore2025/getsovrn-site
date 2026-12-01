@@ -5,7 +5,7 @@ export default function ConnectivityRedirectPage() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace('/buyer/data-purchasing');
+    router.replace('/buyer/marketplace?mode=builder');
   }, [router]);
 
   return (
@@ -14,7 +14,7 @@ export default function ConnectivityRedirectPage() {
         <h1 className="text-3xl font-bold">Redirecting to Buyer Portal…</h1>
         <p className="mt-4 text-gray-400">
           You are being redirected to the new Data Purchasing page. If the redirect does not happen automatically,
-          <a href="/buyer/data-purchasing" className="text-blue-400 underline ml-1">
+          <a href="/buyer/marketplace?mode=builder" className="text-blue-400 underline ml-1">
             click here
           </a>.
         </p>

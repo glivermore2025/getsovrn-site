@@ -6,7 +6,6 @@ const publicPaths = [
   '/for-buyers',
   '/buyer',
   '/buyer/marketplace',
-  '/buyer/data-purchasing',
   '/buyer/request-custom-dataset',
   '/faq',
   '/privacy',

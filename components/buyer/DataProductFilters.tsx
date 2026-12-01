@@ -42,19 +42,19 @@ export default function DataProductFilters({
   onChange,
 }: Props) {
   return (
-    <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-4 mb-8">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
       <input
         type="text"
         value={search}
         onChange={(e) => onChange('search', e.target.value)}
         placeholder="Search datasets, use cases, regions..."
-        className="col-span-full md:col-span-2 bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white focus:border-blue-500 focus:outline-none"
+        className="col-span-full rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white focus:border-blue-500 focus:outline-none"
       />
 
       <select
         value={category}
         onChange={(e) => onChange('category', e.target.value)}
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       >
         <option value="all">All categories</option>
         {categories.map((item) => (
@@ -65,7 +65,7 @@ export default function DataProductFilters({
       <select
         value={geography}
         onChange={(e) => onChange('geography', e.target.value)}
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       >
         <option value="all">All regions</option>
         {geographies.map((item) => (
@@ -76,7 +76,7 @@ export default function DataProductFilters({
       <select
         value={useCase}
         onChange={(e) => onChange('useCase', e.target.value)}
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       >
         <option value="all">All use cases</option>
         {useCases.map((item) => (
@@ -87,7 +87,7 @@ export default function DataProductFilters({
       <select
         value={refreshFrequency}
         onChange={(e) => onChange('refreshFrequency', e.target.value)}
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       >
         <option value="all">Any refresh</option>
         {refreshFrequencies.map((item) => (
@@ -98,7 +98,7 @@ export default function DataProductFilters({
       <select
         value={aggregationLevel}
         onChange={(e) => onChange('aggregationLevel', e.target.value)}
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       >
         <option value="all">Any aggregation</option>
         {aggregationLevels.map((item) => (
@@ -109,7 +109,7 @@ export default function DataProductFilters({
       <select
         value={privacyLevel}
         onChange={(e) => onChange('privacyLevel', e.target.value)}
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       >
         <option value="all">Any privacy level</option>
         {privacyLevels.map((item) => (
@@ -120,7 +120,7 @@ export default function DataProductFilters({
       <select
         value={pricingModel}
         onChange={(e) => onChange('pricingModel', e.target.value)}
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       >
         <option value="all">Any pricing model</option>
         {pricingModels.map((item) => (
@@ -133,7 +133,7 @@ export default function DataProductFilters({
         value={minPrice}
         onChange={(e) => onChange('minPrice', e.target.value)}
         placeholder="Min price"
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       />
 
       <input
@@ -141,7 +141,7 @@ export default function DataProductFilters({
         value={maxPrice}
         onChange={(e) => onChange('maxPrice', e.target.value)}
         placeholder="Max price"
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       />
 
       <input
@@ -149,7 +149,7 @@ export default function DataProductFilters({
         value={minQuality}
         onChange={(e) => onChange('minQuality', e.target.value)}
         placeholder="Min quality"
-        className="bg-gray-900 border border-gray-800 rounded-3xl px-4 py-3 text-sm text-white"
+        className="rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-sm text-white"
       />
     </div>
   );

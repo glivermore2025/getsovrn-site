@@ -45,7 +45,7 @@ function buildBuyerUseCase(dataset: DatasetRow) {
 }
 
 function productHref(dataset: DatasetRow) {
-  if (dataset.slug === 'connectivity') return '/buyer/data-purchasing';
+  if (dataset.slug === 'connectivity') return '/buyer/marketplace?mode=builder';
   return `/dataset/${dataset.slug}`;
 }
 

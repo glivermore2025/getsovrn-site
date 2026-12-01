@@ -120,7 +120,7 @@ export default function SuccessPage() {
               View Purchased Data
             </button>
             <button
-              onClick={() => router.push('/buyer/data-purchasing')}
+              onClick={() => router.push('/buyer/marketplace?mode=builder')}
               className="border border-gray-600 hover:border-blue-400 px-4 py-2 rounded text-sm font-medium"
             >
               Continue Purchasing

@@ -11,7 +11,6 @@ const supabase = getSupabaseClient();
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const router = useRouter();
-  const [buyerMenuOpen, setBuyerMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const showMobileCta = ['/', '/for-consumers', '/for-buyers', '/privacy', '/terms', '/faq'].includes(router.pathname);
@@ -74,7 +73,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/#how-it-works" className="hover:text-blue-400">How It Works</Link>
             <Link href="/for-consumers" className="hover:text-blue-400">For Sellers</Link>
             <Link href="/for-buyers" className="hover:text-blue-400">For Buyers</Link>
-            <Link href="/buyer" className="hover:text-blue-400">Buyer Portal</Link>
+            <div className="group relative">
+              <Link href="/buyer" className="inline-flex items-center gap-1 hover:text-blue-400" aria-haspopup="true">
+                Buyer Portal <span aria-hidden="true">⌄</span>
+              </Link>
+              <div className="invisible absolute left-0 top-full z-40 mt-3 w-64 rounded-lg border border-gray-700 bg-gray-950 p-2 opacity-0 shadow-2xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <Link href="/buyer/marketplace?mode=packages" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Packaged datasets</Link>
+                <Link href="/buyer/marketplace?mode=builder" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Build a data slice</Link>
+                <Link href="/buyer/dashboard" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Buyer Dashboard</Link>
+                <Link href="/buyer/purchased-data" className="block rounded-md px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 hover:text-white">Purchased Data</Link>
+              </div>
+            </div>
             <Link href="/market" className="hover:text-blue-400">Market Insights</Link>
             <Link href="/faq" className="hover:text-blue-400">FAQ</Link>
           </nav>
@@ -124,6 +133,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/buyer" className="block text-base font-medium hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
               Buyer Portal
             </Link>
+            <div className="space-y-2 border-l border-gray-800 pl-4 text-sm">
+              <Link href="/buyer/marketplace?mode=packages" className="block text-gray-300 hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>Packaged datasets</Link>
+              <Link href="/buyer/marketplace?mode=builder" className="block text-gray-300 hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>Build a data slice</Link>
+              <Link href="/buyer/dashboard" className="block text-gray-300 hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>Buyer Dashboard</Link>
+              <Link href="/buyer/purchased-data" className="block text-gray-300 hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>Purchased Data</Link>
+            </div>
             <Link href="/market" className="block text-base font-medium hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
               Market Insights
             </Link>

@@ -149,7 +149,7 @@ export default function FAQPage() {
               Open Purchased Data
             </Link>
             <Link
-              href="/buyer/data-purchasing"
+              href="/buyer/marketplace?mode=builder"
               className="inline-flex items-center justify-center rounded-full border border-gray-700 px-6 py-3 text-sm font-semibold text-white hover:border-blue-400 hover:text-blue-300"
             >
               Preview Live Dataset
