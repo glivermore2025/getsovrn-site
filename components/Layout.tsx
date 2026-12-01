@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { getSupabaseClient } from '../lib/supabaseClient';
 import { useAuth } from '../lib/authContext';
 import { getCurrentUserIsAdmin } from '../lib/roleAccess';
+import SiteMeta from './SiteMeta';
 
 const supabase = getSupabaseClient();
 
@@ -13,6 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [buyerMenuOpen, setBuyerMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const showMobileCta = ['/', '/for-consumers', '/for-buyers', '/privacy', '/terms', '/faq'].includes(router.pathname);
 
   useEffect(() => {
     let active = true;
@@ -46,6 +48,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white">
+      <SiteMeta />
       <header className="relative flex justify-between items-center p-4 md:p-6 border-b border-gray-800">
         <Link href="/" className="flex items-center space-x-2">
           <img src="/logo.png" alt="Sovrn logo" className="h-16 w-28 md:h-20 md:w-35 object-contain" />
@@ -157,11 +160,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <main className="p-4 md:p-8 max-w-screen-2xl mx-auto">{children}</main>
+      <main className={`p-4 md:p-8 max-w-screen-2xl mx-auto ${showMobileCta ? 'pb-24 md:pb-8' : ''}`}>{children}</main>
 
       <footer className="text-center text-gray-500 text-sm py-10 border-t border-gray-800">
-        &copy; {new Date().getFullYear()} Sovrn. All rights reserved.
+        <div className="space-x-4">
+          <Link href="/privacy" className="hover:text-blue-300">Privacy</Link>
+          <Link href="/terms" className="hover:text-blue-300">Terms</Link>
+          <Link href="/account-deletion" className="hover:text-blue-300">Account deletion</Link>
+        </div>
+        <p className="mt-3">&copy; {new Date().getFullYear()} Sovrn. All rights reserved.</p>
       </footer>
+
+      {showMobileCta && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-800 bg-gray-950/95 p-3 backdrop-blur md:hidden">
+          <Link href="/buyer/marketplace" className="flex min-h-11 items-center justify-center rounded-full bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700">
+            Explore the marketplace
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

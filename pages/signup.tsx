@@ -8,14 +8,21 @@ export default function Signup() {
   const [password, setPassword] = useState('');
   const supabase = getSupabaseClient();
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const handleSignup = async () => {
-    const { error } = await supabase.auth.signUp({ email, password });
-    if (error) {
-      setError(error.message);
-    } else {
-      router.push('/dashboard');
+    setError('');
+    setLoading(true);
+    try {
+      const { error: signUpError } = await supabase.auth.signUp({ email, password });
+      if (signUpError) {
+        setError(signUpError.message);
+        return;
+      }
+      await router.push('/dashboard');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -25,7 +32,9 @@ export default function Signup() {
 
       <h1 className="text-3xl font-bold mb-6">Create Account</h1>
 
+      <label className="sr-only" htmlFor="signup-email">Email address</label>
       <input
+        id="signup-email"
         type="email"
         placeholder="Email"
         value={email}
@@ -33,7 +42,9 @@ export default function Signup() {
         className="w-full p-2 mb-4 bg-gray-800 rounded"
       />
 
+      <label className="sr-only" htmlFor="signup-password">Password</label>
       <input
+        id="signup-password"
         type="password"
         placeholder="Password"
         value={password}
@@ -41,9 +52,11 @@ export default function Signup() {
         className="w-full p-2 mb-4 bg-gray-800 rounded"
       />
 
-      <button onClick={handleSignup} className="bg-blue-600 py-2 w-full rounded mb-4">Sign Up</button>
+      <button onClick={handleSignup} disabled={loading} className="bg-blue-600 py-2 w-full rounded mb-4 disabled:opacity-60">
+        {loading ? 'Creating account…' : 'Sign Up'}
+      </button>
 
-      {error && <p className="text-red-400">{error}</p>}
+      {error && <p role="alert" className="text-red-400">{error}</p>}
     </div>
   );
 }

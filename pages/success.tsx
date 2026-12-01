@@ -93,6 +93,7 @@ export default function SuccessPage() {
     <div className="min-h-screen bg-gray-950 text-white p-8">
       <Head>
         <title>Purchase Successful - Sovrn</title>
+        <meta name="description" content="Your Sovrn data purchase has been confirmed." />
       </Head>
 
       <h1 className="text-3xl font-bold mb-6">Purchase Successful</h1>

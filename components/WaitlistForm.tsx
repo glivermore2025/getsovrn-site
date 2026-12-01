@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/router';
 
 const audienceOptions = [
   { value: 'sell', label: 'I want to contribute data' },
@@ -18,6 +19,7 @@ export default function WaitlistForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,6 +51,7 @@ export default function WaitlistForm() {
       });
 
       setSubmitted(true);
+      await router.push('/thank-you');
     } catch (_err) {
       setError('Something went wrong. Please try again.');
     }
@@ -76,7 +79,7 @@ export default function WaitlistForm() {
         </p>
       </div>
 
-      {error ? <p className="text-sm text-red-400">{error}</p> : null}
+      {error ? <p id="waitlist-error" role="alert" className="text-sm text-red-400">{error}</p> : null}
 
       <div className="grid gap-4 md:grid-cols-2">
         <label className="space-y-2 text-sm text-gray-300">
@@ -88,6 +91,8 @@ export default function WaitlistForm() {
             className="w-full rounded-2xl border border-gray-800 bg-gray-950 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
             placeholder="Full name"
             required
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? 'waitlist-error' : undefined}
           />
         </label>
         <label className="space-y-2 text-sm text-gray-300">
@@ -99,6 +104,8 @@ export default function WaitlistForm() {
             className="w-full rounded-2xl border border-gray-800 bg-gray-950 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
             placeholder="you@example.com"
             required
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? 'waitlist-error' : undefined}
           />
         </label>
       </div>
@@ -125,6 +132,8 @@ export default function WaitlistForm() {
           className="w-full rounded-2xl border border-gray-800 bg-gray-950 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
           placeholder={audience === 'buy' ? 'Company name for buyer follow-up' : 'Optional company or project name'}
           required={audience === 'buy'}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? 'waitlist-error' : undefined}
         />
       </label>
 

@@ -92,6 +92,7 @@ export default function RequestCustomDatasetPage() {
     <div className="min-h-screen bg-gray-950 text-white p-8">
       <Head>
         <title>Request Custom Dataset – Sovrn</title>
+        <meta name="description" content="Request a custom, privacy-safe dataset tailored to your business use case." />
       </Head>
 
       <div className="max-w-5xl mx-auto space-y-8">
@@ -119,7 +120,7 @@ export default function RequestCustomDatasetPage() {
         ) : (
 
         <section className="rounded-3xl border border-gray-800 bg-gray-900 p-8">
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
             <div className="grid gap-4 md:grid-cols-2">
               <label className="space-y-2 text-sm text-gray-300">
                 <span>Buyer name</span>
@@ -262,7 +263,7 @@ export default function RequestCustomDatasetPage() {
               </div>
             )}
             {status === 'error' && error && (
-              <p className="rounded-2xl bg-red-950 border border-red-700 p-4 text-sm text-red-300">{error}</p>
+              <p role="alert" className="rounded-2xl bg-red-950 border border-red-700 p-4 text-sm text-red-300">{error}</p>
             )}
           </form>
         </section>
