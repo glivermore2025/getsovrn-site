@@ -42,9 +42,9 @@ export default function BuyerMarketplacePage() {
   };
 
   const filtered = useMemo(() => {
-    const minPriceNumber = Number(minPrice);
-    const maxPriceNumber = Number(maxPrice);
-    const qualityNumber = Number(minQuality);
+    const minPriceNumber = minPrice.trim() === '' ? null : Number(minPrice);
+    const maxPriceNumber = maxPrice.trim() === '' ? null : Number(maxPrice);
+    const qualityNumber = minQuality.trim() === '' ? null : Number(minQuality);
 
     return products.filter((product) => {
       if (category !== 'all' && product.category !== category) return false;
@@ -65,9 +65,9 @@ export default function BuyerMarketplacePage() {
           return false;
         }
       }
-      if (!Number.isNaN(minPriceNumber) && product.priceCents != null && product.priceCents < minPriceNumber * 100) return false;
-      if (!Number.isNaN(maxPriceNumber) && product.priceCents != null && product.priceCents > maxPriceNumber * 100) return false;
-      if (!Number.isNaN(qualityNumber) && product.qualityScore != null && product.qualityScore < qualityNumber) return false;
+      if (minPriceNumber != null && !Number.isNaN(minPriceNumber) && product.priceCents != null && product.priceCents < minPriceNumber * 100) return false;
+      if (maxPriceNumber != null && !Number.isNaN(maxPriceNumber) && product.priceCents != null && product.priceCents > maxPriceNumber * 100) return false;
+      if (qualityNumber != null && !Number.isNaN(qualityNumber) && product.qualityScore != null && product.qualityScore < qualityNumber) return false;
       return product.status === 'active' || product.status === 'coming_soon';
     });
   }, [products, category, geography, useCase, refreshFrequency, aggregationLevel, privacyLevel, search, minPrice, maxPrice, minQuality, pricingModel]);
