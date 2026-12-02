@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import Head from 'next/head';
 import { getSupabaseClient } from '../lib/supabaseClient';
 import { useRouter } from 'next/router';
+import Link from 'next/link';
 
 export default function Signup() {
   const [email, setEmail] = useState('');
@@ -30,48 +31,57 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-8 max-w-sm mx-auto">
+    <div className="sovrn-shell flex min-h-[70vh] items-center justify-center px-4 py-10 sm:px-6">
       <Head><title>Sign Up – Sovrn</title></Head>
 
-      <h1 className="text-3xl font-bold mb-6">Create Account</h1>
+      <section className="sovrn-panel-raised w-full max-w-md p-6 sm:p-8">
+        <p className="sovrn-kicker">Create your Sovrn account</p>
+        <h1 className="mt-3 text-3xl font-bold">Start with control.</h1>
+        <p className="mt-3 text-sm leading-6 text-slate-400">Create an account to manage consented data and enter the marketplace.</p>
 
-      <form onSubmit={handleSignup} noValidate={false}>
-        <label className="sr-only" htmlFor="signup-email">Email address</label>
-        <input
-          id="signup-email"
-          type="email"
-          placeholder="Email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? 'signup-error' : undefined}
-          className="w-full p-2 mb-4 bg-gray-800 rounded"
-        />
+        <form onSubmit={handleSignup} className="mt-7 space-y-5" noValidate={false}>
+          <label className="block space-y-2 text-sm text-slate-300" htmlFor="signup-email">
+            <span className="font-medium">Email</span>
+            <input
+              id="signup-email"
+              type="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? 'signup-error' : undefined}
+              className="sovrn-input"
+            />
+          </label>
 
-        <label className="sr-only" htmlFor="signup-password">Password</label>
-        <input
-          id="signup-password"
-          type="password"
-          placeholder="Password"
-          autoComplete="new-password"
-          minLength={8}
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? 'signup-error' : 'signup-password-help'}
-          className="w-full p-2 mb-1 bg-gray-800 rounded"
-        />
-        <p id="signup-password-help" className="mb-4 text-sm text-gray-400">Use at least 8 characters.</p>
+          <label className="block space-y-2 text-sm text-slate-300" htmlFor="signup-password">
+            <span className="font-medium">Password</span>
+            <input
+              id="signup-password"
+              type="password"
+              placeholder="Create a password"
+              autoComplete="new-password"
+              minLength={8}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? 'signup-error' : 'signup-password-help'}
+              className="sovrn-input"
+            />
+            <p id="signup-password-help" className="text-xs leading-5 text-slate-500">Use at least 8 characters.</p>
+          </label>
 
-        <button type="submit" disabled={loading} className="bg-blue-600 py-2 w-full rounded mb-4 disabled:opacity-60">
-          {loading ? 'Creating account…' : 'Sign Up'}
-        </button>
-      </form>
+          {error && <p id="signup-error" role="alert" className="rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-200">{error}</p>}
+          <button type="submit" disabled={loading} className="sovrn-button-primary w-full disabled:cursor-not-allowed disabled:opacity-60">
+            {loading ? 'Creating account…' : 'Create account'}
+          </button>
+        </form>
 
-      {error && <p id="signup-error" role="alert" className="text-red-400">{error}</p>}
+        <p className="mt-6 text-center text-sm text-slate-400">Already have an account? <Link href="/login" className="font-medium text-[#e2bd6a] hover:text-white">Sign in</Link></p>
+      </section>
     </div>
   );
 }

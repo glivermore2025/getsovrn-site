@@ -61,9 +61,10 @@ export default function WaitlistForm() {
 
   if (submitted) {
     return (
-      <div className="bg-white/10 p-8 rounded-3xl shadow-lg text-center text-white border border-gray-800">
-        <h2 className="text-2xl font-semibold mb-3">You're on the waitlist 🎉</h2>
-        <p className="text-sm text-gray-300 max-w-xl mx-auto">
+      <div className="sovrn-panel-raised p-6 text-center text-white sm:p-8">
+        <p className="sovrn-kicker">Request received</p>
+        <h2 className="mt-3 text-2xl font-semibold">You&apos;re on the waitlist.</h2>
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300">
           Thanks for joining. We’ll keep you updated as Sovrn grows and share the first access details soon.
         </p>
       </div>
@@ -71,37 +72,38 @@ export default function WaitlistForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white/5 p-8 rounded-3xl border border-gray-800 shadow-lg space-y-5">
+    <form onSubmit={handleSubmit} className="sovrn-panel-raised space-y-5 p-5 sm:p-8">
       <div>
+        <p className="sovrn-kicker">Early access</p>
         <h2 className="text-2xl font-semibold text-white">Join the Sovrn waitlist</h2>
-        <p className="mt-2 text-sm text-gray-400">
+        <p className="mt-2 text-sm leading-6 text-slate-400">
           Choose your path and we’ll keep you updated as the marketplace grows.
         </p>
       </div>
 
-      {error ? <p id="waitlist-error" role="alert" className="text-sm text-red-400">{error}</p> : null}
+      {error ? <p id="waitlist-error" role="alert" className="rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-200">{error}</p> : null}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <label className="space-y-2 text-sm text-gray-300">
-          <span>Name</span>
+        <label className="space-y-2 text-sm text-slate-300">
+          <span className="font-medium">Name</span>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-2xl border border-gray-800 bg-gray-950 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
+            className="sovrn-input"
             placeholder="Full name"
             required
             aria-invalid={Boolean(error)}
             aria-describedby={error ? 'waitlist-error' : undefined}
           />
         </label>
-        <label className="space-y-2 text-sm text-gray-300">
-          <span>Email</span>
+        <label className="space-y-2 text-sm text-slate-300">
+          <span className="font-medium">Email</span>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-2xl border border-gray-800 bg-gray-950 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
+            className="sovrn-input"
             placeholder="you@example.com"
             required
             aria-invalid={Boolean(error)}
@@ -110,12 +112,12 @@ export default function WaitlistForm() {
         </label>
       </div>
 
-      <label className="space-y-2 text-sm text-gray-300">
-        <span>Audience</span>
+      <label className="space-y-2 text-sm text-slate-300">
+        <span className="font-medium">Audience</span>
         <select
           value={audience}
           onChange={(e) => setAudience(e.target.value)}
-          className="w-full rounded-2xl border border-gray-800 bg-gray-950 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
+          className="sovrn-input"
         >
           {audienceOptions.map((option) => (
             <option key={option.value} value={option.value}>{option.label}</option>
@@ -123,13 +125,13 @@ export default function WaitlistForm() {
         </select>
       </label>
 
-      <label className="space-y-2 text-sm text-gray-300">
-        <span>Company {audience === 'buy' ? '(recommended)' : '(optional)'}</span>
+      <label className="space-y-2 text-sm text-slate-300">
+        <span className="font-medium">Company {audience === 'buy' ? '(required for buyers)' : '(optional)'}</span>
         <input
           type="text"
           value={company}
           onChange={(e) => setCompany(e.target.value)}
-          className="w-full rounded-2xl border border-gray-800 bg-gray-950 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
+          className="sovrn-input"
           placeholder={audience === 'buy' ? 'Company name for buyer follow-up' : 'Optional company or project name'}
           required={audience === 'buy'}
             aria-invalid={Boolean(error)}
@@ -137,13 +139,13 @@ export default function WaitlistForm() {
         />
       </label>
 
-      <label className="space-y-2 text-sm text-gray-300">
-        <span>What data are you interested in? <span className="text-gray-500">(optional)</span></span>
+      <label className="space-y-2 text-sm text-slate-300">
+        <span className="font-medium">What data are you interested in? <span className="font-normal text-slate-500">(optional)</span></span>
         <input
           type="text"
           value={dataInterest}
           onChange={(e) => setDataInterest(e.target.value)}
-          className="w-full rounded-2xl border border-gray-800 bg-gray-950 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
+          className="sovrn-input"
           placeholder="e.g. mobility signals, network coverage, consumer trends"
         />
       </label>
@@ -151,7 +153,7 @@ export default function WaitlistForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition disabled:opacity-60"
+        className="sovrn-button-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? 'Joining the waitlist…' : 'Join the Waitlist'}
       </button>

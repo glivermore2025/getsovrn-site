@@ -11,18 +11,18 @@ interface EmptyStateProps {
 
 export default function EmptyState({ title, body, ctaLabel, ctaHref, secondaryLabel, secondaryHref }: EmptyStateProps) {
   return (
-    <div className="rounded-3xl border border-dashed border-gray-800 bg-gray-900 p-12 text-center text-gray-400">
-      <p className="text-4xl mb-4">🧭</p>
-      <h2 className="text-2xl font-semibold text-white mb-3">{title}</h2>
-      <p className="max-w-xl mx-auto text-sm leading-6 mb-6">{body}</p>
+    <div className="sovrn-panel border-dashed p-7 text-center sm:p-10">
+      <p className="sovrn-kicker">Nothing here yet</p>
+      <h2 className="mt-3 text-xl font-semibold text-white sm:text-2xl">{title}</h2>
+      <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-400">{body}</p>
       {ctaLabel && ctaHref ? (
-        <Link href={ctaHref} className="inline-flex rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition">
+        <Link href={ctaHref} className="sovrn-button-primary mt-6">
           {ctaLabel}
         </Link>
       ) : null}
       {secondaryLabel && secondaryHref ? (
-        <div className="mt-4">
-          <Link href={secondaryHref} className="text-sm text-gray-300 underline hover:text-white">
+        <div className="mt-5">
+          <Link href={secondaryHref} className="text-sm font-medium text-slate-300 transition hover:text-[#e2bd6a]">
             {secondaryLabel}
           </Link>
         </div>

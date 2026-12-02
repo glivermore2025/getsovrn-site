@@ -173,7 +173,7 @@ export default function Home() {
           <TrustStrip items={trustPoints} />
         </section>
 
-        <section className="sovrn-panel-raised mt-16 p-6 sm:p-10">
+        <section id="waitlist" className="sovrn-panel-raised mt-16 scroll-mt-24 p-6 sm:p-10">
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-start">
             <div>
               <h2 className="text-3xl font-bold">Join the Sovrn waitlist</h2>

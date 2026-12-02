@@ -90,60 +90,74 @@ export default function SuccessPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-8">
+    <div className="sovrn-shell px-4 py-10 sm:px-8">
       <Head>
         <title>Purchase Successful - Sovrn</title>
         <meta name="description" content="Your Sovrn data purchase has been confirmed." />
       </Head>
 
-      <h1 className="text-3xl font-bold mb-6">Purchase Successful</h1>
+      <div className="mx-auto max-w-3xl">
+      <header className="border-b border-[#23324a] pb-7">
+        <p className="sovrn-kicker">Purchase confirmed</p>
+        <div className="sovrn-gold-rule mt-3" />
+        <h1 className="mt-5 text-3xl font-bold sm:text-4xl">Your data is ready.</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">Your receipt and access details are now available in Purchased Data.</p>
+      </header>
 
+      <div className="mt-6">
       {loading ? (
-        <p>Loading...</p>
+        <div className="sovrn-panel flex items-center gap-3 p-6 text-sm text-slate-400" role="status">
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-slate-600 border-t-white" />
+          Confirming your purchase details…
+        </div>
       ) : errMsg ? (
-        <p className="text-red-400">{errMsg}</p>
+        <div className="rounded-lg border border-red-400/30 bg-red-500/10 p-5 text-sm leading-6 text-red-200" role="alert">{errMsg}</div>
       ) : !payload ? (
-        <p className="text-red-400">No details available for this session.</p>
+        <div className="rounded-lg border border-red-400/30 bg-red-500/10 p-5 text-sm leading-6 text-red-200" role="alert">No details are available for this purchase session.</div>
       ) : payload.sessionType === 'dataset' ? (
-        <div className="bg-gray-800 p-6 rounded shadow-md max-w-md">
-          <h2 className="text-xl font-semibold mb-2">
+        <section className="sovrn-panel-raised max-w-2xl p-5 sm:p-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e2bd6a]">Data product</p>
+          <h2 className="mt-2 text-xl font-semibold">
             {payload.dataset.name}
           </h2>
           {payload.dataset.description && (
-            <p className="text-gray-300 mb-4">{payload.dataset.description}</p>
+            <p className="mt-3 text-sm leading-6 text-slate-400">{payload.dataset.description}</p>
           )}
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <button
               onClick={handleGoToPurchasedData}
-              className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm font-medium"
+              className="sovrn-button-primary"
             >
               View Purchased Data
             </button>
             <button
               onClick={() => router.push('/buyer/marketplace?mode=builder')}
-              className="border border-gray-600 hover:border-blue-400 px-4 py-2 rounded text-sm font-medium"
+              className="sovrn-button-secondary"
             >
               Continue Purchasing
             </button>
           </div>
-        </div>
+        </section>
       ) : (
-        <div className="bg-gray-800 p-6 rounded shadow-md max-w-md">
-          <h2 className="text-xl font-semibold mb-2">
+        <section className="sovrn-panel-raised max-w-2xl p-5 sm:p-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e2bd6a]">Data product</p>
+          <h2 className="mt-2 text-xl font-semibold">
             {payload.listing.title}
           </h2>
           {payload.listing.description && (
-            <p className="text-gray-300 mb-4">{payload.listing.description}</p>
+            <p className="mt-3 text-sm leading-6 text-slate-400">{payload.listing.description}</p>
           )}
           <button
             onClick={() => handleDownloadListing(payload.listing.file_path)}
             disabled={downloading}
-            className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm font-medium disabled:opacity-60"
+            className="sovrn-button-gold mt-6 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {downloading ? 'Preparing...' : 'Download Your Data'}
           </button>
-        </div>
+        </section>
       )}
+      </div>
+      </div>
     </div>
   );
 }

@@ -14,7 +14,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [buyerMenuOpen, setBuyerMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const showMobileCta = ['/', '/for-consumers', '/for-buyers', '/privacy', '/terms', '/faq'].includes(router.pathname);
+  const mobileCta = router.pathname === '/for-buyers'
+    ? { href: '/buyer/marketplace', label: 'Explore the marketplace' }
+    : router.pathname === '/for-consumers'
+      ? { href: '/#waitlist', label: 'Join as a contributor' }
+      : router.pathname === '/'
+        ? { href: '/#waitlist', label: 'Join the waitlist' }
+        : null;
 
   useEffect(() => {
     let active = true;
@@ -211,7 +217,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <main className={`p-4 md:p-8 max-w-screen-2xl mx-auto ${showMobileCta ? 'pb-24 md:pb-8' : ''}`}>{children}</main>
+      <main className={`p-4 md:p-8 max-w-screen-2xl mx-auto ${mobileCta ? 'pb-24 md:pb-8' : ''}`}>{children}</main>
 
       <footer className="border-t border-[#23324a] py-10 text-center text-sm text-gray-500">
         <div className="space-x-4">
@@ -222,10 +228,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <p className="mt-3">&copy; {new Date().getFullYear()} Sovrn. All rights reserved.</p>
       </footer>
 
-      {showMobileCta && (
+      {mobileCta && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#23324a] bg-[#07101f]/95 p-3 backdrop-blur md:hidden">
-          <Link href="/buyer/marketplace" className="sovrn-button-primary flex w-full px-4 py-3 text-sm">
-            Explore the marketplace
+          <Link href={mobileCta.href} className="sovrn-button-primary flex w-full px-4 py-3 text-sm">
+            {mobileCta.label}
           </Link>
         </div>
       )}

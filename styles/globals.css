@@ -110,4 +110,32 @@
     border-color: #d4a94f;
     background: #13233b;
   }
+
+  .sovrn-input {
+    width: 100%;
+    border: 1px solid #3b5578;
+    border-radius: 0.5rem;
+    background: #07101f;
+    padding: 0.75rem 1rem;
+    color: #f8fafc;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .sovrn-input::placeholder {
+    color: #71809a;
+  }
+
+  .sovrn-input:hover {
+    border-color: #55739e;
+  }
+
+  .sovrn-input:focus {
+    border-color: #d4a94f;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(212, 169, 79, 0.18);
+  }
+
+  .sovrn-input[aria-invalid='true'] {
+    border-color: #f87171;
+  }
 }
