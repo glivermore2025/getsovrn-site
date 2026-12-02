@@ -603,24 +603,43 @@ export default function Dashboard() {
           handleDelete={handleRightsDelete}
         />
       ) : (
-        <div className="space-y-10">
-          <div>
-            <h2 className="text-xl font-semibold mb-4">Posts You Have Opted Into</h2>
+        <div className="space-y-6">
+          <section className="sovrn-panel-raised p-5 sm:p-6">
+            <p className="sovrn-kicker">Marketplace participation</p>
+            <h2 className="mt-2 text-xl font-semibold">Requests and opt-ins</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+              Review buyer opportunities you chose to support and track requests you have created from your buyer workspace.
+            </p>
+          </section>
+
+          <section>
+            <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Contributor activity</p>
+                <h3 className="mt-1 text-lg font-semibold">Requests you support</h3>
+              </div>
+              <p className="text-sm text-slate-500">{buyerOptIns.length} active {buyerOptIns.length === 1 ? 'opt-in' : 'opt-ins'}</p>
+            </div>
             {buyerOptIns.length === 0 ? (
-              <div className="bg-gray-900 border border-gray-800 rounded-xl p-8 text-center">
-                <p className="text-gray-500">No buyer posts opted into yet.</p>
+              <div className="sovrn-panel p-7 text-center">
+                <p className="font-medium text-slate-200">No active request opt-ins.</p>
+                <p className="mt-2 text-sm leading-6 text-slate-500">When you opt in to a buyer request, it will appear here with its expected budget and data focus.</p>
               </div>
             ) : (
-              <ul className="space-y-3">
+              <ul className="grid gap-3 lg:grid-cols-2">
                 {buyerOptIns.map((post) => (
-                  <li key={post.id} className="bg-gray-900 border border-gray-800 p-4 rounded-xl">
-                    <h3 className="text-lg font-semibold">{post.title}</h3>
-                    <p className="text-sm text-gray-400 mt-1">{post.description}</p>
-                    <p className="text-green-400 font-semibold mt-2">Budget: ${post.budget.toFixed(2)}</p>
-                    <p className="text-xs text-gray-500 mt-1">{post.tags?.join(', ')}</p>
+                  <li key={post.id} className="sovrn-panel p-5">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0">
+                        <h4 className="text-lg font-semibold">{post.title}</h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-400">{post.description}</p>
+                      </div>
+                      <p className="shrink-0 text-sm font-semibold text-[#e2bd6a]">${post.budget.toFixed(2)}</p>
+                    </div>
+                    {post.tags?.length ? <p className="mt-4 text-xs leading-5 text-slate-500">{post.tags.join(' · ')}</p> : null}
                     <button
                       onClick={() => handleOptOut(post.id)}
-                      className="mt-3 bg-red-600/20 text-red-400 hover:bg-red-600/30 px-4 py-2 rounded-lg text-sm transition-colors"
+                      className="mt-5 text-sm font-medium text-red-300 transition-colors hover:text-red-200"
                     >
                       Opt Out
                     </button>
@@ -628,41 +647,46 @@ export default function Dashboard() {
                 ))}
               </ul>
             )}
-          </div>
+          </section>
 
-          <div>
-            <h2 className="text-xl font-semibold mb-4">Your Buyer Posts & Opt-ins</h2>
+          <section>
+            <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Buyer activity</p>
+                <h3 className="mt-1 text-lg font-semibold">Requests you created</h3>
+              </div>
+              <p className="text-sm text-slate-500">{myBuyerPosts.length} {myBuyerPosts.length === 1 ? 'request' : 'requests'}</p>
+            </div>
             {myBuyerPosts.length === 0 ? (
-              <div className="bg-gray-900 border border-gray-800 rounded-xl p-8 text-center">
-                <p className="text-gray-500">You have not created any buyer posts yet.</p>
+              <div className="sovrn-panel p-7 text-center">
+                <p className="font-medium text-slate-200">No buyer requests created.</p>
+                <p className="mt-2 text-sm leading-6 text-slate-500">Requests you create from the buyer workspace will be listed here with their response count.</p>
               </div>
             ) : (
-              <ul className="space-y-4">
+              <ul className="space-y-3">
                 {myBuyerPosts.map((post) => (
-                  <li key={post.id} className="bg-gray-900 border border-gray-800 p-4 rounded-xl">
-                    <h3 className="text-lg font-semibold">{post.title}</h3>
-                    <p className="text-sm text-gray-400 mt-1">{post.description}</p>
-                    <p className="text-green-400 font-semibold mt-2">Budget: ${post.budget.toFixed(2)}</p>
-                    <p className="text-xs text-gray-500 mt-1">{post.tags?.join(', ')}</p>
-                    <div className="mt-4">
-                      <h4 className="text-sm font-semibold text-gray-300">Contributors who opted in:</h4>
-                      {post.buyer_post_optins.length === 0 ? (
-                        <p className="text-gray-500 text-sm mt-1">No contributors have opted in yet.</p>
-                      ) : (
-                        <ul className="mt-1 space-y-1">
-                          {post.buyer_post_optins.map((opt: any) => (
-                            <li key={opt.user_id} className="text-sm text-gray-300">
-                              {opt.profiles?.email || opt.user_id}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                  <li key={post.id} className="sovrn-panel p-5">
+                    <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-start">
+                      <div className="min-w-0">
+                        <h4 className="text-lg font-semibold">{post.title}</h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-400">{post.description}</p>
+                        {post.tags?.length ? <p className="mt-3 text-xs leading-5 text-slate-500">{post.tags.join(' · ')}</p> : null}
+                      </div>
+                      <div className="md:text-right">
+                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Budget</p>
+                        <p className="mt-1 font-semibold text-[#e2bd6a]">${post.budget.toFixed(2)}</p>
+                      </div>
+                      <div className="border-l-0 border-[#23324a] pt-3 md:border-l md:pl-5 md:pt-0">
+                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Responses</p>
+                        <p className="mt-1 text-lg font-semibold text-white">{post.buyer_post_optins.length}</p>
+                        <p className="text-xs text-slate-500">contributor opt-ins</p>
+                      </div>
                     </div>
                   </li>
                 ))}
               </ul>
             )}
-          </div>
+          </section>
         </div>
       )}
         </>
@@ -712,47 +736,56 @@ function DataRightsTab({
 
   const privacyBadge = (level: string) => {
     const colors: Record<string, string> = {
-      standard: 'bg-green-900/50 text-green-400',
-      elevated: 'bg-yellow-900/50 text-yellow-400',
-      sensitive: 'bg-red-900/50 text-red-400',
+      standard: 'border border-emerald-400/30 bg-emerald-500/10 text-emerald-300',
+      elevated: 'border border-[#d4a94f]/40 bg-[#281f10] text-[#e2bd6a]',
+      sensitive: 'border border-red-400/30 bg-red-500/10 text-red-300',
     };
     return (
-      <span className={`text-xs px-2 py-0.5 rounded-full ${colors[level] ?? 'bg-gray-700 text-gray-300'}`}>
+      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${colors[level] ?? 'border border-slate-500/30 bg-slate-500/10 text-slate-300'}`}>
         {level}
       </span>
     );
   };
 
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl">
-          <p className="text-sm text-gray-400">Current Monthly Estimate</p>
-          <p className="text-3xl font-bold text-green-400 mt-1">
+    <div className="space-y-6">
+      <section className="sovrn-panel-raised p-5 sm:p-6">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="sovrn-kicker">Contributor controls</p>
+            <h2 className="mt-2 text-xl font-semibold">Permissions and data rights</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+              Choose what Sovrn may collect and whether that category can join buyer-safe pooled datasets.
+            </p>
+          </div>
+          <button
+            onClick={() => handleExport()}
+            disabled={exporting}
+            className="sovrn-button-secondary shrink-0 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {exporting ? 'Preparing export...' : 'Export all data'}
+          </button>
+        </div>
+      </section>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="sovrn-panel p-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Active estimate</p>
+          <p className="mt-3 text-3xl font-semibold text-[#e2bd6a]">
             ${(totalMonthlyEstimate / 100).toFixed(2)}
           </p>
-          <p className="text-xs text-gray-500 mt-1">Based on modules where collect + share are ON</p>
+          <p className="mt-2 text-sm leading-6 text-slate-400">Per month from categories where collection and sharing are both enabled.</p>
         </div>
-        <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl">
-          <p className="text-sm text-gray-400">Potential Monthly Estimate</p>
-          <p className="text-3xl font-bold text-blue-400 mt-1">
+        <div className="sovrn-panel p-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Potential estimate</p>
+          <p className="mt-3 text-3xl font-semibold text-blue-300">
             ${(potentialMonthlyEstimate / 100).toFixed(2)}
           </p>
-          <p className="text-xs text-gray-500 mt-1">If all modules were enabled</p>
+          <p className="mt-2 text-sm leading-6 text-slate-400">The estimated monthly value if every available category is enabled.</p>
         </div>
       </div>
 
-      <div className="flex justify-end">
-        <button
-          onClick={() => handleExport()}
-          disabled={exporting}
-          className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-        >
-          {exporting ? 'Exporting...' : 'Export All Data (JSON)'}
-        </button>
-      </div>
-
-      <div className="space-y-4">
+      <div className="space-y-3">
         {modules.map((m) => {
           const perm = permissions[m.key];
           const ec = eventCounts[m.key];
@@ -763,59 +796,59 @@ function DataRightsTab({
           const isDeletingThis = deleting === m.key;
 
           return (
-            <div key={m.key} className="bg-gray-900 border border-gray-800 p-5 rounded-xl">
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
+            <article key={m.key} className="sovrn-panel p-5 sm:p-6">
+              <div className="flex flex-col gap-4 border-b border-[#23324a] pb-5 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-lg font-semibold">{m.name}</h3>
                     {privacyBadge(m.privacy_level)}
                   </div>
-                  <p className="text-sm text-gray-400">{m.description}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">{m.description}</p>
                 </div>
-                <div className="text-right">
-                  <p className="text-sm text-gray-400">Est. value</p>
-                  <p className="text-lg font-bold text-green-400">
+                <div className="shrink-0 sm:text-right">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Estimated value</p>
+                  <p className="mt-1 text-lg font-semibold text-[#e2bd6a]">
                     ${(valueCents / 100).toFixed(2)}/mo
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 mb-3">
-                <label className="flex items-center gap-2 cursor-pointer">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
+                <label className="flex items-center gap-2.5 cursor-pointer text-sm text-slate-200">
                   <input
                     type="checkbox"
                     checked={isCollecting}
                     onChange={(e) => togglePermission(m.key, 'can_collect', e.target.checked)}
                     disabled={isSavingThis}
-                    className="w-4 h-4 rounded accent-green-500"
+                    className="h-4 w-4 rounded accent-[#d4a94f]"
                   />
-                  <span className="text-sm">Collect</span>
+                  <span>Collect this data</span>
                 </label>
 
-                <label className="flex items-center gap-2 cursor-pointer">
+                <label className="flex items-center gap-2.5 cursor-pointer text-sm text-slate-200">
                   <input
                     type="checkbox"
                     checked={isSelling}
                     onChange={(e) => togglePermission(m.key, 'can_sell', e.target.checked)}
                     disabled={isSavingThis || !isCollecting}
-                    className="w-4 h-4 rounded accent-green-500 disabled:opacity-40"
+                    className="h-4 w-4 rounded accent-[#d4a94f] disabled:opacity-40"
                   />
-                  <span className={`text-sm ${!isCollecting ? 'text-gray-600' : ''}`}>
-                    Share
+                  <span className={!isCollecting ? 'text-slate-600' : ''}>
+                    Share in marketplace pools
                   </span>
                 </label>
 
-                {isSavingThis && <span className="text-xs text-gray-500">Saving...</span>}
+                {isSavingThis && <span className="text-xs text-slate-500">Saving changes...</span>}
               </div>
 
               {!isCollecting && !isSelling && valueCents > 0 && (
-                <p className="text-xs text-gray-500 mb-2">
-                  You&apos;re missing out on ${(valueCents / 100).toFixed(2)}/mo by keeping this off.
+                <p className="mb-5 text-sm leading-6 text-slate-500">
+                  Enable collection and sharing to make up to ${(valueCents / 100).toFixed(2)}/mo from this category eligible.
                 </p>
               )}
 
-              <div className="flex items-center justify-between text-xs text-gray-500 pt-3 border-t border-gray-800">
-                <div>
+              <div className="flex flex-col gap-3 border-t border-[#23324a] pt-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+                <div className="leading-5">
                   {ec ? (
                     <span>
                       {ec.count} events · Last:{' '}
@@ -827,30 +860,30 @@ function DataRightsTab({
                     <span>No events yet</span>
                   )}
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-wrap items-center gap-4">
                   <button
                     onClick={() => handleExport(m.key)}
                     disabled={exporting}
-                    className="text-blue-400 hover:text-blue-300 transition-colors"
+                    className="font-medium text-blue-300 transition-colors hover:text-blue-200"
                   >
                     Export
                   </button>
                   <button
                     onClick={() => handleDelete(m.key)}
                     disabled={isDeletingThis}
-                    className="text-red-400 hover:text-red-300 transition-colors"
+                    className="font-medium text-red-300 transition-colors hover:text-red-200"
                   >
                     {isDeletingThis ? 'Deleting...' : 'Delete Data'}
                   </button>
                 </div>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
 
-      <div className="bg-gray-900 border border-gray-800 p-5 rounded-xl text-center">
-        <p className="text-sm text-gray-400">
+      <div className="border border-[#d4a94f]/35 bg-[#281f10] p-5 text-center rounded-lg">
+        <p className="text-sm leading-6 text-slate-300">
           Your data is always anonymized before inclusion in pooled datasets.
           Buyers receive aggregated outputs, not individual records. Toggle &quot;Share&quot; off at any time to stop
           marketplace participation while still collecting data for your use.
