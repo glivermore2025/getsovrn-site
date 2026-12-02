@@ -151,34 +151,36 @@ export default function BuyerMarketplacePage() {
   const totalSafeCohorts = products.reduce((sum, product) => sum + (product.safeCohorts ?? 0), 0);
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-8">
+    <div className="sovrn-shell p-4 sm:p-8">
       <Head>
         <title>Buyer Marketplace - Sovrn</title>
       </Head>
 
-      <div className="max-w-screen-2xl mx-auto space-y-6">
-        <section className="rounded-3xl border border-gray-800 bg-gray-900 p-8 shadow-sm">
+      <div className="mx-auto max-w-screen-2xl space-y-6">
+        <section className="sovrn-panel-raised p-5 sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h1 className="text-4xl font-bold">Buyer Marketplace</h1>
-              <p className="mt-3 text-gray-400 max-w-3xl text-lg">
+              <p className="sovrn-kicker">Sovrn buyer marketplace</p>
+              <div className="sovrn-gold-rule mt-3" />
+              <h1 className="mt-5 text-3xl font-bold sm:text-4xl">Source data with provenance.</h1>
+              <p className="mt-3 max-w-3xl text-lg text-slate-300">
                 Discover pre-packaged data products or build a precise, buyer-safe connectivity slice from one marketplace.
               </p>
               {generatedAt ? (
-                <p className="mt-3 text-xs text-gray-500">Inventory refreshed {new Date(generatedAt).toLocaleString()}</p>
+                <p className="mt-3 text-xs text-slate-500">Inventory refreshed {new Date(generatedAt).toLocaleString()}</p>
               ) : null}
             </div>
-            <div className="grid gap-3 sm:grid-cols-3 lg:min-w-[520px]">
-              <div className="rounded-2xl border border-blue-600 bg-blue-950/30 px-5 py-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-blue-300">Products</p>
+            <div className="grid gap-2 sm:grid-cols-3 lg:min-w-[500px]">
+              <div className="rounded-lg border border-[#3a66b0] bg-[#102340] px-4 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-blue-200">Products</p>
                 <p className="mt-2 text-2xl font-semibold">{loadingProducts ? '...' : activeProducts.length}</p>
               </div>
-              <div className="rounded-2xl border border-gray-800 bg-gray-950 px-5 py-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-gray-500">Safe cohorts</p>
+              <div className="rounded-lg border border-[#4c4026] bg-[#17150f] px-4 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#e2bd6a]">Safe cohorts</p>
                 <p className="mt-2 text-2xl font-semibold">{loadingProducts ? '...' : totalSafeCohorts}</p>
               </div>
-              <div className="rounded-2xl border border-gray-800 bg-gray-950 px-5 py-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-gray-500">Rows</p>
+              <div className="rounded-lg border border-[#23324a] bg-[#0c1729] px-4 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Rows</p>
                 <p className="mt-2 text-2xl font-semibold">{loadingProducts ? '...' : totalAvailableRows}</p>
               </div>
             </div>
@@ -186,29 +188,29 @@ export default function BuyerMarketplacePage() {
         </section>
 
         {loadError ? (
-          <div className="rounded-2xl border border-red-500 bg-red-950 p-4 text-sm text-red-200">
+          <div className="rounded-lg border border-red-500/70 bg-red-950/60 p-4 text-sm text-red-100">
             {loadError}
           </div>
         ) : null}
 
-        <section className="rounded-lg border border-gray-800 bg-gray-900 p-5 sm:p-7">
-          <div className="flex flex-col gap-4 border-b border-gray-800 pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <section className="sovrn-panel p-5 sm:p-7">
+          <div className="flex flex-col gap-4 border-b border-[#23324a] pb-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">Data marketplace</p>
+              <p className="sovrn-kicker">Data marketplace</p>
               <h2 className="mt-2 text-2xl font-semibold">Choose how you want to source data</h2>
             </div>
-            <div className="inline-flex w-full rounded-lg border border-gray-700 bg-gray-950 p-1 sm:w-auto" role="tablist" aria-label="Marketplace mode">
-              <button type="button" role="tab" aria-selected={mode === 'packages'} onClick={() => setMode('packages')} className={`flex-1 rounded-md px-4 py-2.5 text-sm font-semibold sm:flex-none ${mode === 'packages' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-white'}`}>Packaged datasets</button>
-              <button type="button" role="tab" aria-selected={mode === 'builder'} onClick={() => setMode('builder')} className={`flex-1 rounded-md px-4 py-2.5 text-sm font-semibold sm:flex-none ${mode === 'builder' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:text-white'}`}>Build a data slice</button>
+            <div className="inline-flex w-full rounded-lg border border-[#2b3d58] bg-[#07101f] p-1 sm:w-auto" role="tablist" aria-label="Marketplace mode">
+              <button type="button" role="tab" aria-selected={mode === 'packages'} onClick={() => setMode('packages')} className={`flex-1 rounded-md px-4 py-2.5 text-sm font-semibold sm:flex-none ${mode === 'packages' ? 'bg-[#246bdb] text-white' : 'text-slate-300 hover:text-white'}`}>Packaged datasets</button>
+              <button type="button" role="tab" aria-selected={mode === 'builder'} onClick={() => setMode('builder')} className={`flex-1 rounded-md px-4 py-2.5 text-sm font-semibold sm:flex-none ${mode === 'builder' ? 'bg-[#246bdb] text-white' : 'text-slate-300 hover:text-white'}`}>Build a data slice</button>
             </div>
           </div>
 
           {mode === 'builder' ? <div className="mt-6"><ConnectivityPurchaseBuilder /></div> : (
           <div className="mt-6 space-y-6">
-            <div className="rounded-lg border border-gray-800 bg-gray-950 p-5">
+            <div className="rounded-lg border border-[#23324a] bg-[#07101f] p-5">
               <div className="mb-5 flex items-center justify-between gap-3">
-                <div><h3 className="text-lg font-semibold">Filter packaged datasets</h3><p className="mt-1 text-sm text-gray-400">Narrow the marketplace without losing sight of the available products.</p></div>
-                <button type="button" onClick={fetchProducts} disabled={loadingProducts} className="shrink-0 rounded-lg border border-gray-700 px-3 py-2 text-sm font-semibold text-gray-200 hover:border-blue-400 disabled:opacity-60">Refresh</button>
+                <div><h3 className="text-lg font-semibold">Filter packaged datasets</h3><p className="mt-1 text-sm text-slate-400">Narrow the marketplace without losing sight of available inventory.</p></div>
+                <button type="button" onClick={fetchProducts} disabled={loadingProducts} className="shrink-0 rounded-lg border border-[#3b5578] px-3 py-2 text-sm font-semibold text-slate-200 hover:border-[#d4a94f] disabled:opacity-60">Refresh</button>
               </div>
               <DataProductFilters
                 search={search}
@@ -248,14 +250,14 @@ export default function BuyerMarketplacePage() {
             </div>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-gray-400">{`Showing ${sortedProducts.length} dataset${sortedProducts.length === 1 ? '' : 's'}`}</p>
+              <p className="text-sm text-slate-400">{`Showing ${sortedProducts.length} dataset${sortedProducts.length === 1 ? '' : 's'}`}</p>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <label className="flex items-center gap-3 text-sm text-gray-300">
                   <span>Sort by</span>
                   <select
                     value={sortKey}
                     onChange={(e) => setSortKey(e.target.value)}
-                    className="rounded-3xl border border-gray-800 bg-gray-950 px-4 py-3 text-sm text-white focus:border-blue-500 focus:outline-none"
+                    className="rounded-lg border border-[#2b3d58] bg-[#07101f] px-4 py-3 text-sm text-white focus:border-[#d4a94f] focus:outline-none"
                   >
                     <option value="relevance">Availability</option>
                     <option value="newest">Newest</option>

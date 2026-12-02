@@ -47,17 +47,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white">
+    <div className="sovrn-shell">
       <SiteMeta />
-      <header className="relative flex justify-between items-center p-4 md:p-6 border-b border-gray-800">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#23324a] bg-[#07101f]/95 p-4 backdrop-blur md:px-6">
         <Link href="/" className="flex items-center space-x-2">
-          <img src="/logo.png" alt="Sovrn logo" className="h-16 w-28 md:h-20 md:w-35 object-contain" />
+          <img src="/logo.png" alt="Sovrn logo" className="h-11 w-24 object-contain md:h-12 md:w-28" />
         </Link>
 
         {/* Mobile menu button */}
         <button
           className="md:hidden p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-800"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
         >
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             {mobileMenuOpen ? (
@@ -125,10 +127,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center space-x-4">
             {user ? (
               <>
-                <Link href="/dashboard" className="rounded-full border border-gray-700 bg-gray-950 px-4 py-2 text-sm font-medium text-white hover:border-blue-400 hover:text-blue-400 transition">
+                <Link href="/dashboard" className="sovrn-button-secondary px-4 py-2 text-sm">
                   Dashboard
                 </Link>
-                <button onClick={handleLogout} className="rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition">
+                <button onClick={handleLogout} className="rounded-md bg-red-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-600">
                   Sign Out
                 </button>
               </>
@@ -137,7 +139,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link href="/login" className="rounded-full px-4 py-2 text-sm font-medium text-white hover:text-blue-400 transition">
                   Sign In
                 </Link>
-                <Link href="/" className="rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition">
+                <Link href="/" className="sovrn-button-primary px-4 py-2 text-sm">
                   Join Waitlist
                 </Link>
               </>
@@ -153,7 +155,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Mobile navigation menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-gray-950 border-b border-gray-800">
+        <div className="border-b border-[#23324a] bg-[#0c1729] md:hidden">
           <nav className="px-4 py-4 space-y-4">
             <Link href="/#how-it-works" className="block text-base font-medium hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
               How It Works
@@ -211,7 +213,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <main className={`p-4 md:p-8 max-w-screen-2xl mx-auto ${showMobileCta ? 'pb-24 md:pb-8' : ''}`}>{children}</main>
 
-      <footer className="text-center text-gray-500 text-sm py-10 border-t border-gray-800">
+      <footer className="border-t border-[#23324a] py-10 text-center text-sm text-gray-500">
         <div className="space-x-4">
           <Link href="/privacy" className="hover:text-blue-300">Privacy</Link>
           <Link href="/terms" className="hover:text-blue-300">Terms</Link>
@@ -221,8 +223,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </footer>
 
       {showMobileCta && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-800 bg-gray-950/95 p-3 backdrop-blur md:hidden">
-          <Link href="/buyer/marketplace" className="flex min-h-11 items-center justify-center rounded-full bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#23324a] bg-[#07101f]/95 p-3 backdrop-blur md:hidden">
+          <Link href="/buyer/marketplace" className="sovrn-button-primary flex w-full px-4 py-3 text-sm">
             Explore the marketplace
           </Link>
         </div>

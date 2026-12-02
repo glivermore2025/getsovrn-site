@@ -25,37 +25,37 @@ export default function DataProductCard({
   const showRequestButton = product.pricingModel === 'request_quote' || product.pricingModel === 'manual_approval';
 
   return (
-    <div className="bg-gray-900 rounded-3xl border border-gray-800 p-6 flex flex-col justify-between shadow-sm hover:shadow-blue-500/20 transition">
+    <div className="sovrn-panel-raised flex flex-col justify-between p-5 transition hover:border-[#3a66b0] sm:p-6">
       <div>
         <div className="flex items-center justify-between gap-3 mb-3">
-          <span className="text-xs uppercase tracking-[0.3em] text-blue-400">{product.category}</span>
-          <span className="rounded-full bg-gray-800 px-3 py-1 text-xs text-gray-300">{statusLabel}</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e2bd6a]">{product.category}</span>
+          <span className="rounded-full border border-[#2b3d58] bg-[#0c1729] px-3 py-1 text-xs text-slate-300">{statusLabel}</span>
         </div>
         <h2 className="text-2xl font-semibold text-white mb-3">{product.name}</h2>
-        <p className="text-sm text-gray-400 leading-6 mb-4 line-clamp-3">{product.description}</p>
-        <div className="grid grid-cols-2 gap-3 text-sm text-gray-300 mb-4">
-          <div>
-            <p className="text-gray-400">Coverage</p>
+        <p className="mb-5 text-sm leading-6 text-slate-300 line-clamp-3">{product.description}</p>
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#23324a] bg-[#23324a] text-sm text-slate-300">
+          <div className="bg-[#0c1729] p-3">
+            <p className="text-xs text-slate-500">Coverage</p>
             <p>{product.geography}</p>
           </div>
-          <div>
-            <p className="text-gray-400">Use case</p>
+          <div className="bg-[#0c1729] p-3">
+            <p className="text-xs text-slate-500">Use case</p>
             <p>{product.buyerUseCase}</p>
           </div>
-          <div>
-            <p className="text-gray-400">Freshness</p>
+          <div className="bg-[#0c1729] p-3">
+            <p className="text-xs text-slate-500">Freshness</p>
             <p>{product.freshnessDate ? new Date(product.freshnessDate).toLocaleDateString() : 'TBD'}</p>
           </div>
-          <div>
-            <p className="text-gray-400">Unit price</p>
-            <p className="text-white font-semibold">{priceLabel}</p>
+          <div className="bg-[#0c1729] p-3">
+            <p className="text-xs text-slate-500">Unit price</p>
+            <p className="font-semibold text-[#e2bd6a]">{priceLabel}</p>
           </div>
-          <div>
-            <p className="text-gray-400">Pricing model</p>
+          <div className="bg-[#0c1729] p-3">
+            <p className="text-xs text-slate-500">Pricing model</p>
             <p>{product.pricingModel.replaceAll('_', ' ')}</p>
           </div>
-          <div>
-            <p className="text-gray-400">Privacy</p>
+          <div className="bg-[#0c1729] p-3">
+            <p className="text-xs text-slate-500">Privacy</p>
             <p>{product.privacyLevel}</p>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function DataProductCard({
       </div>
 
       <div className="mt-4 flex flex-col gap-3">
-        <Link href={primaryHref} className="block text-center rounded-full bg-blue-600 hover:bg-blue-700 px-4 py-3 font-medium transition">
+        <Link href={primaryHref} className="sovrn-button-primary w-full">
           {primaryActionLabel ?? 'Open Dataset'}
         </Link>
         {showRequestButton ? (
@@ -76,7 +76,7 @@ export default function DataProductCard({
             className={`w-full rounded-full px-4 py-3 text-sm font-semibold transition ${
               requested || product.status !== 'active'
                 ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
-                : 'bg-green-600 hover:bg-green-700 text-white'
+                : 'bg-[#d4a94f] text-[#07101f] hover:bg-[#e3c775]'
             }`}
           >
             {requested ? 'Access requested' : loading ? 'Requesting...' : 'Request Access'}

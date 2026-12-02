@@ -1,3 +1,113 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background: #07101f;
+  }
+
+  body {
+    min-width: 320px;
+    background: #07101f;
+  }
+
+  ::selection {
+    background: #d4a94f;
+    color: #07101f;
+  }
+}
+
+@layer components {
+  .sovrn-shell {
+    min-height: 100vh;
+    background: #07101f;
+    color: #f8fafc;
+  }
+
+  .sovrn-panel {
+    border: 1px solid #23324a;
+    border-radius: 0.5rem;
+    background: #0c1729;
+  }
+
+  .sovrn-panel-raised {
+    border: 1px solid #2b3d58;
+    border-radius: 0.5rem;
+    background: #101d32;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  }
+
+  .sovrn-kicker {
+    color: #e2bd6a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sovrn-gold-rule {
+    height: 2px;
+    width: 2.5rem;
+    background: #d4a94f;
+  }
+
+  .sovrn-button-primary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: #246bdb;
+    padding: 0.75rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #fff;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+
+  .sovrn-button-primary:hover {
+    background: #1d5fc6;
+  }
+
+  .sovrn-button-gold {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: #d4a94f;
+    padding: 0.75rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #07101f;
+    transition: background-color 150ms ease;
+  }
+
+  .sovrn-button-gold:hover {
+    background: #e3c775;
+  }
+
+  .sovrn-button-secondary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #3b5578;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .sovrn-button-secondary:hover {
+    border-color: #d4a94f;
+    background: #13233b;
+  }
+}

@@ -38,7 +38,7 @@ const buyerBenefits = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-slate-950 to-black text-white">
+    <div className="sovrn-shell">
       <Head>
         <title>GetSovrn - Control your data. Share on your terms.</title>
         <meta
@@ -48,82 +48,88 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <main className="max-w-screen-2xl mx-auto px-6 py-16 lg:py-24">
-        <section className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] items-start">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-16">
+        <section className="grid items-start gap-10 border-b border-[#23324a] pb-12 lg:grid-cols-[1.2fr_0.8fr] lg:pb-16">
           <div className="space-y-8">
-            <div className="inline-flex items-center rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm text-blue-200">
-              Privacy-first data marketplace
+            <div className="space-y-3">
+              <p className="sovrn-kicker">Consent-led data exchange</p>
+              <div className="sovrn-gold-rule" />
             </div>
             <div className="space-y-6">
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight">Control your data. Share on your terms.</h1>
-              <p className="max-w-2xl text-lg text-gray-300 leading-8">
+              <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">Personal data, made accountable.</h1>
+              <p className="max-w-2xl text-lg leading-8 text-slate-300">
                 Sovrn helps individuals manage consented, privacy-protected contributions while giving buyers access to transparent, high-quality aggregated datasets.
               </p>
             </div>
 
             <div className="space-y-4">
-              <p className="text-sm font-medium text-gray-300">Choose your path</p>
+              <p className="text-sm font-semibold text-slate-200">Choose your path</p>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/for-consumers" className="inline-flex items-center justify-center rounded-full bg-green-600 px-7 py-3 text-sm font-semibold text-white hover:bg-green-700 transition">
+              <Link href="/for-consumers" className="sovrn-button-primary">
                 Become a contributor
               </Link>
-              <Link href="/buyer/marketplace" className="inline-flex items-center justify-center rounded-full border border-blue-500 px-7 py-3 text-sm font-semibold text-blue-200 hover:border-blue-300 hover:text-white transition">
+              <Link href="/buyer/marketplace" className="sovrn-button-secondary">
                 Browse data products
               </Link>
               </div>
-              <Link href="/privacy" className="inline-flex text-sm font-medium text-blue-300 underline hover:text-blue-200">
+              <Link href="/privacy" className="inline-flex text-sm font-semibold text-[#e2bd6a] underline hover:text-[#f3d98e]">
                 How Sovrn protects your privacy
               </Link>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-x-6 gap-y-3 border-t border-[#23324a] pt-6 sm:grid-cols-2">
               {trustPoints.map((point) => (
-                <div key={point} className="rounded-3xl border border-gray-800 bg-gray-950 p-5 text-sm text-gray-300">
+                <div key={point} className="flex items-start gap-3 text-sm text-slate-300">
+                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#d4a94f]" aria-hidden="true" />
                   {point}
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-3xl border border-gray-800 bg-gray-900 p-8 shadow-xl">
-            <p className="text-sm uppercase tracking-[0.3em] text-blue-400">Featured dataset</p>
-            <h2 className="mt-4 text-3xl font-semibold">Houston Connectivity Signals</h2>
-            <p className="mt-4 text-gray-400 leading-7">
+          <aside className="sovrn-panel-raised p-6 sm:p-8">
+            <div className="flex items-center justify-between border-b border-[#2b3d58] pb-5">
+              <p className="sovrn-kicker">Market signal</p>
+              <span className="rounded-full border border-[#d4a94f]/40 px-3 py-1 text-xs font-semibold text-[#e2bd6a]">Buyer-safe</span>
+            </div>
+            <h2 className="mt-5 text-2xl font-semibold sm:text-3xl">Connectivity Daily Summaries</h2>
+            <p className="mt-4 leading-7 text-slate-300">
               Aggregated device and network context from opted-in contributors, packaged for privacy-safe buyer analysis.
             </p>
-            <div className="mt-8 grid gap-3 text-sm text-gray-300">
-              <div className="rounded-2xl bg-slate-950 p-4">
-                <p className="font-semibold text-white">Region</p>
-                <p>Houston Metro</p>
+            <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-[#23324a] bg-[#23324a] text-sm sm:grid-cols-2">
+              <div className="bg-[#0c1729] p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Region</p>
+                <p className="mt-2 font-semibold text-white">Houston Metro</p>
               </div>
-              <div className="rounded-2xl bg-slate-950 p-4">
-                <p className="font-semibold text-white">Refresh</p>
-                <p>Daily refresh</p>
+              <div className="bg-[#0c1729] p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Refresh</p>
+                <p className="mt-2 font-semibold text-white">Daily</p>
               </div>
-              <div className="rounded-2xl bg-slate-950 p-4">
-                <p className="font-semibold text-white">Privacy</p>
-                <p>Aggregated • consent-backed</p>
+              <div className="bg-[#0c1729] p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Privacy</p>
+                <p className="mt-2 font-semibold text-white">Aggregated</p>
               </div>
-              <div className="rounded-2xl bg-slate-950 p-4">
-                <p className="font-semibold text-white">Use cases</p>
-                <p>Mobility analytics, network planning, consumer behavior research</p>
+              <div className="bg-[#0c1729] p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Use cases</p>
+                <p className="mt-2 font-semibold text-white">Mobility, network planning</p>
               </div>
             </div>
-          </div>
+            <Link href="/buyer/marketplace" className="sovrn-button-gold mt-6 w-full">Inspect live inventory</Link>
+          </aside>
         </section>
 
-        <section id="how-it-works" className="mt-20 space-y-8">
+        <section id="how-it-works" className="mt-16 space-y-8 lg:mt-24">
           <div>
-            <p className="text-sm uppercase tracking-[0.3em] text-blue-400">How Sovrn works</p>
-            <h2 className="mt-3 text-4xl font-bold">A simple flow for contributors and buyers.</h2>
+            <p className="sovrn-kicker">How Sovrn works</p>
+            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">A simple flow for contributors and buyers.</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {howItWorks.map((step, idx) => (
-              <div key={step} className="rounded-3xl border border-gray-800 bg-gray-950 p-6 text-center">
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-lg font-semibold text-white">
+              <div key={step} className="border-t border-[#2b3d58] pt-5">
+                <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-[#1c4e9d] text-sm font-bold text-white">
                   {idx + 1}
                 </div>
-                <p className="text-sm text-gray-300">{step}</p>
+                <p className="text-sm leading-6 text-slate-300">{step}</p>
               </div>
             ))}
           </div>
@@ -136,11 +142,11 @@ export default function Home() {
               Contributors stay in charge of the data shared, the buyers who request access, and how they participate in the marketplace.
             </p>
           </div>
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid gap-3 lg:grid-cols-3">
               {contributorControls.map((item) => (
-              <div key={item.title} className="rounded-3xl border border-gray-800 bg-gray-950 p-6">
-                <p className="text-sm uppercase tracking-[0.28em] text-blue-400 mb-3">{item.title}</p>
-                <p className="text-gray-300 leading-7">{item.description}</p>
+              <div key={item.title} className="sovrn-panel p-5">
+                <p className="text-sm font-semibold text-[#e2bd6a]">{item.title}</p>
+                <p className="mt-3 leading-7 text-slate-300">{item.description}</p>
               </div>
             ))}
           </div>
@@ -153,11 +159,11 @@ export default function Home() {
               Buyers can discover datasets with clear sourcing, freshness, privacy treatment, and use case alignment.
             </p>
           </div>
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid gap-3 lg:grid-cols-3">
             {buyerBenefits.map((item) => (
-              <div key={item.title} className="rounded-3xl border border-gray-800 bg-gray-950 p-6">
-                <p className="text-xl font-semibold text-white mb-3">{item.title}</p>
-                <p className="text-gray-300 leading-7">{item.description}</p>
+              <div key={item.title} className="sovrn-panel p-5">
+                <p className="text-xl font-semibold text-white">{item.title}</p>
+                <p className="mt-3 leading-7 text-slate-300">{item.description}</p>
               </div>
             ))}
           </div>
@@ -167,7 +173,7 @@ export default function Home() {
           <TrustStrip items={trustPoints} />
         </section>
 
-        <section className="mt-16 rounded-3xl border border-gray-800 bg-gray-900 p-10 shadow-xl">
+        <section className="sovrn-panel-raised mt-16 p-6 sm:p-10">
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-start">
             <div>
               <h2 className="text-3xl font-bold">Join the Sovrn waitlist</h2>
