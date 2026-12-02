@@ -1058,19 +1058,19 @@ function DeviceDataTab({
           <div className="grid gap-3">
             {devices.map((d: any) => (
               <div key={d.id} className="bg-gray-900 border border-gray-800 rounded-xl p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-lg">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-800 text-lg">
                       {d.device_platform === 'ios' ? '🍎' : '🤖'}
                     </div>
-                    <div>
-                      <p className="font-medium">{d.model || d.device_model || 'Unknown Device'}</p>
-                      <p className="text-sm text-gray-400">
+                    <div className="min-w-0">
+                      <p className="break-words font-medium">{d.model || d.device_model || 'Unknown Device'}</p>
+                      <p className="mt-1 break-all text-sm leading-5 text-gray-400">
                         {d.os_name} {d.os_version} · {d.device_platform}
                       </p>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="ml-[52px] text-left sm:ml-0 sm:text-right">
                     <span className="inline-flex items-center gap-1.5 text-xs">
                       <span className="w-2 h-2 rounded-full bg-green-500" />
                       Active
