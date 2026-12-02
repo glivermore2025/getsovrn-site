@@ -451,11 +451,16 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-4 md:p-8">
+    <div className="sovrn-shell p-4 md:p-8">
       <Head><title>Dashboard – Sovrn</title></Head>
 
-      <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
-      <p className="text-gray-400 text-sm mb-8">Review your consented contributions, manage data permissions, and see how your opted-in signals are used in the marketplace.</p>
+      <div className="mx-auto max-w-screen-2xl">
+      <header className="mb-8 border-b border-[#23324a] pb-7">
+        <p className="sovrn-kicker">Contributor workspace</p>
+        <div className="sovrn-gold-rule mt-3" />
+        <h1 className="mt-5 text-3xl font-bold sm:text-4xl">Your data, on your terms.</h1>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">Review consented contributions, manage permissions, and see how your opted-in signals become buyer-safe marketplace data.</p>
+      </header>
 
       {authLoading ? (
         <div className="flex items-center justify-center py-20">
@@ -485,12 +490,12 @@ export default function Dashboard() {
         </div>
       ) : (
         <>
-      <div className="mb-8 rounded-xl border border-blue-500/30 bg-blue-500/10 p-5">
+      <div className="mb-8 rounded-lg border border-[#3a66b0] bg-[#102340] p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-sm font-medium uppercase tracking-wide text-blue-300">Next steps</p>
+            <p className="sovrn-kicker text-blue-200">Next steps</p>
             <h2 className="mt-1 text-xl font-semibold">Get your account marketplace-ready.</h2>
-            <p className="mt-1 text-sm text-gray-300">
+            <p className="mt-1 text-sm leading-6 text-slate-200">
               Connect the mobile app, choose data permissions, then review what is ready for buyer-safe datasets.
             </p>
           </div>
@@ -498,14 +503,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setActiveTab('device')}
-              className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-blue-700"
+              className="sovrn-button-primary"
             >
               Connect mobile app
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('rights')}
-              className="rounded-lg border border-gray-700 px-4 py-2.5 text-sm font-medium text-gray-200 transition-colors hover:border-blue-400 hover:text-blue-300"
+              className="sovrn-button-secondary"
             >
               Manage permissions
             </button>
@@ -513,7 +518,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 mb-8">
+       <div className="mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <ContributionStatusCard
           title="Contribution status"
           value={contributionLabel}
@@ -536,7 +541,7 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 mb-8">
+       <div className="mb-8 grid gap-3 sm:grid-cols-2">
         <ConsentCategoryCard
           label="Device & Connectivity Data"
           description="Network and device context used in anonymized reports."
@@ -549,15 +554,15 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="flex mb-8 gap-2 border-b border-gray-800 pb-0">
+       <div className="mb-8 flex gap-1 overflow-x-auto border-b border-[#23324a] pb-0">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-5 py-2.5 text-sm font-medium rounded-t-lg transition-colors ${
+            className={`shrink-0 rounded-t-lg px-5 py-2.5 text-sm font-medium transition-colors ${
               activeTab === tab.key
-                ? 'bg-gray-900 text-white border border-gray-800 border-b-gray-950 -mb-px'
-                : 'text-gray-400 hover:text-white hover:bg-gray-900/50'
+                ? 'border border-[#23324a] border-b-[#07101f] bg-[#0c1729] text-white -mb-px'
+                : 'text-slate-400 hover:bg-[#0c1729] hover:text-white'
             }`}
           >
             {tab.label}
@@ -663,6 +668,7 @@ export default function Dashboard() {
         </>
       )}
 
+      </div>
     </div>
   );
 }
@@ -985,11 +991,12 @@ function DeviceDataTab({
 
   return (
     <div className="space-y-8">
-      <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-        <div className="flex items-center justify-between mb-6">
+      <div className="sovrn-panel-raised p-5 sm:p-6">
+        <div className="mb-6 flex flex-col gap-3 border-b border-[#23324a] pb-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h2 className="text-lg font-semibold">Marketplace Approval</h2>
-            <p className="text-sm text-gray-400 mt-1">Choose which data categories to include in anonymized, aggregated marketplace pools.</p>
+            <p className="sovrn-kicker">Sharing controls</p>
+            <h2 className="mt-2 text-lg font-semibold">Marketplace approval</h2>
+            <p className="mt-1 text-sm leading-6 text-slate-400">Choose which categories may join anonymized, aggregated marketplace pools.</p>
           </div>
         </div>
 
@@ -997,27 +1004,27 @@ function DeviceDataTab({
           {approvalItems.map((item) => (
             <div
               key={item.key}
-              className={`flex items-center justify-between p-4 rounded-lg border transition-colors ${
+                className={`flex items-center justify-between gap-4 rounded-lg border p-4 transition-colors ${
                 approvals[item.key]
-                  ? 'bg-green-500/5 border-green-500/30'
-                  : 'bg-gray-800/50 border-gray-700/50'
+                  ? 'border-[#d4a94f]/50 bg-[#281f10]'
+                  : 'border-[#23324a] bg-[#07101f]'
               }`}
             >
               <div className="flex-1">
                 <div className="flex items-center gap-3">
                   <h3 className="font-medium">{item.label}</h3>
                   {item.dataPoints > 0 && (
-                    <span className="text-xs bg-gray-700 text-gray-300 px-2 py-0.5 rounded-full">
+                    <span className="rounded-full bg-[#23324a] px-2 py-0.5 text-xs text-slate-300">
                       {item.dataPoints} {item.dataPoints === 1 ? 'record' : 'records'}
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-gray-400 mt-0.5">{item.description}</p>
+                <p className="mt-0.5 text-sm text-slate-400">{item.description}</p>
               </div>
               <button
                 onClick={() => toggleApproval(item.key)}
                 className={`relative w-12 h-7 rounded-full transition-colors flex-shrink-0 ${
-                  approvals[item.key] ? 'bg-green-500' : 'bg-gray-600'
+                approvals[item.key] ? 'bg-[#d4a94f]' : 'bg-gray-600'
                 }`}
               >
                 <span
@@ -1030,7 +1037,7 @@ function DeviceDataTab({
           ))}
         </div>
 
-        <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-800">
+        <div className="mt-6 flex flex-col gap-3 border-t border-[#23324a] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             {approvalMsg && (
               <p className={`text-sm ${approvalMsg.includes('Failed') ? 'text-red-400' : 'text-green-400'}`}>
@@ -1041,7 +1048,7 @@ function DeviceDataTab({
           <button
             onClick={saveApprovals}
             disabled={savingApprovals}
-            className="bg-green-600 hover:bg-green-700 disabled:opacity-50 px-6 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            className="sovrn-button-gold disabled:opacity-50"
           >
             {savingApprovals ? 'Saving...' : 'Save Preferences'}
           </button>
@@ -1051,16 +1058,16 @@ function DeviceDataTab({
       <div>
         <h2 className="text-lg font-semibold mb-4">Registered Devices</h2>
         {devices.length === 0 ? (
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 text-center">
+          <div className="sovrn-panel p-6 text-center">
             <p className="text-gray-500">No devices registered.</p>
           </div>
         ) : (
           <div className="grid gap-3">
             {devices.map((d: any) => (
-              <div key={d.id} className="bg-gray-900 border border-gray-800 rounded-xl p-4">
+              <div key={d.id} className="sovrn-panel p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-800 text-lg">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#17243a] text-lg">
                       {d.device_platform === 'ios' ? '🍎' : '🤖'}
                     </div>
                     <div className="min-w-0">
@@ -1089,7 +1096,7 @@ function DeviceDataTab({
       {demographics && (
         <div>
           <h2 className="text-lg font-semibold mb-4">Demographics</h2>
-          <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+        <div className="overflow-hidden rounded-lg border border-[#23324a] bg-[#0c1729]">
             <table className="w-full text-sm">
               <tbody>
                 {demographics.age_range && (
@@ -1122,7 +1129,7 @@ function DeviceDataTab({
                     <td className="px-4 py-3 text-right">
                       <div className="flex flex-wrap justify-end gap-1.5">
                         {demographics.devices_owned.map((d: string) => (
-                          <span key={d} className="bg-gray-800 text-gray-300 text-xs px-2 py-0.5 rounded-full">{d}</span>
+                          <span key={d} className="rounded-full bg-[#17243a] px-2 py-0.5 text-xs text-slate-300">{d}</span>
                         ))}
                       </div>
                     </td>
@@ -1134,16 +1141,16 @@ function DeviceDataTab({
         </div>
       )}
 
-      <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-        <div className="flex items-center justify-between mb-4">
+      <div className="sovrn-panel-raised p-5 sm:p-6">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h2 className="text-lg font-semibold">Marketplace Readiness</h2>
-            <p className="text-sm text-gray-400 mt-1">Shows whether your connectivity data has been transformed into buyer-ready aggregated datasets.</p>
+            <p className="mt-1 text-sm leading-6 text-slate-400">Shows whether your connectivity data has been transformed into buyer-ready aggregated datasets.</p>
           </div>
           <button
             onClick={handleRefreshMarketplaceData}
             disabled={refreshing}
-            className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+            className="sovrn-button-primary self-start disabled:opacity-50"
           >
             {refreshing ? 'Refreshing...' : 'Refresh Now'}
           </button>
@@ -1155,22 +1162,22 @@ function DeviceDataTab({
           </p>
         )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4">
-            <p className="text-xs text-gray-400">Connectivity Events</p>
-            <p className="text-2xl font-bold text-green-400 mt-1">{connectivityEventsCount}</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="rounded-lg border border-[#23324a] bg-[#07101f] p-4">
+            <p className="text-xs text-slate-500">Connectivity Events</p>
+            <p className="mt-1 text-2xl font-bold text-[#e2bd6a]">{connectivityEventsCount}</p>
           </div>
-          <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4">
-            <p className="text-xs text-gray-400">Eligible</p>
-            <p className="text-2xl font-bold text-blue-400 mt-1">{connectivitySellableCount}</p>
+          <div className="rounded-lg border border-[#3a66b0] bg-[#102340] p-4">
+            <p className="text-xs text-blue-200">Eligible</p>
+            <p className="mt-1 text-2xl font-bold text-white">{connectivitySellableCount}</p>
           </div>
-          <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4">
-            <p className="text-xs text-gray-400">Last Event</p>
-            <p className="text-sm text-gray-300 mt-1">{lastConnectivityDate}</p>
+          <div className="rounded-lg border border-[#23324a] bg-[#07101f] p-4">
+            <p className="text-xs text-slate-500">Last Event</p>
+            <p className="mt-1 text-sm text-slate-300">{lastConnectivityDate}</p>
           </div>
-          <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4">
-            <p className="text-xs text-gray-400">Buyer Ready</p>
-            <p className={`text-sm font-semibold mt-1 ${marketplaceReady ? 'text-green-400' : 'text-gray-500'}`}>
+          <div className="rounded-lg border border-[#23324a] bg-[#07101f] p-4">
+            <p className="text-xs text-slate-500">Buyer Ready</p>
+            <p className={`mt-1 text-sm font-semibold ${marketplaceReady ? 'text-[#e2bd6a]' : 'text-slate-500'}`}>
               {marketplaceReady ? 'Yes ✓' : 'Pending'}
             </p>
             <p className="text-xs text-gray-500 mt-0.5">{lastReadinessDate}</p>
@@ -1178,8 +1185,8 @@ function DeviceDataTab({
         </div>
 
         {marketplaceReady && (
-          <div className="mt-4 p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
-            <p className="text-sm text-green-300">
+        <div className="mt-4 rounded-lg border border-[#d4a94f]/50 bg-[#281f10] p-4">
+            <p className="text-sm text-[#f3d98e]">
               ✓ Your connectivity data is ready! Buyers can preview and purchase aggregated datasets from your contributed data.
             </p>
           </div>
